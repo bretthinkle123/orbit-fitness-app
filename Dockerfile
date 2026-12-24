@@ -3,12 +3,14 @@
 # The image bakes in NO secret, emulator host or AWS endpoint. Its default behaviour is real
 # Firebase verification and real AWS endpoints; only docker-compose supplies local overrides.
 #
-# Both stages use the same multi-arch INDEX digest, the newest one at least 14 days old:
-# python:3.12.16-slim-bookworm, pushed 2026-11-24T19:03Z (history checked 2026-12-24 via
-# docker-library/repo-info; the next digest, 632b142d…, pushed 2026-12-19, is eligible 2027-01-02).
+# Both stages use the same multi-arch INDEX digest: python:3.12.16-slim-bookworm, pushed
+# 2026-12-19T11:55Z (docker-library/repo-info history, checked 2026-12-24). OWNER EXCEPTION to
+# the 14-day cooldown (decided 2026-12-24): this digest is the only one that clears the fixable
+# glibc/zstd/PAM/shadow/util-linux/zlib HIGH CVEs; it would otherwise be eligible 2027-01-02.
+# The newest digest past the cooldown at the time was 44cf1793… (2026-11-24).
 # Bump the digest, never ignore a fixable CVE.
 
-FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 AS builder
+FROM python:3.12-slim-bookworm@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2 AS builder
 
 # Same Poetry pin as CI, so the lock is resolved identically in both places.
 ENV POETRY_VIRTUALENVS_IN_PROJECT=true \
@@ -29,7 +31,7 @@ RUN poetry install --only main --no-interaction \
     && /app/.venv/bin/python -m pip uninstall --yes pip
 
 
-FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 AS runtime
+FROM python:3.12-slim-bookworm@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2 AS runtime
 
 # Fixed uid/gid so file ownership is predictable and the user is never root.
 RUN groupadd --gid 10001 orbit \

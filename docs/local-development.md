@@ -403,23 +403,30 @@ None of the following is claimed by any A1 acceptance criterion. Each is **owed 
 
 ## Accepted-risk scanner entries (`.trivyignore`)
 
-The API image scan (HIGH and CRITICAL, gating) is clean with 26 CVE ids listed in
-`.trivyignore`, in two groups:
+The API image scan (HIGH and CRITICAL, gating) is clean with 33 CVE ids listed in
+`.trivyignore`, all **with no fixed version available** in the Debian base (status affected,
+fix_deferred or will_not_fix). The base is `python:3.12.16-slim-bookworm` `sha256:632b142d…`
+(pushed 2026-12-19), which has **no fixable** HIGH/CRITICAL finding.
 
-- **20 with no fixed version available** in the Debian base (status affected, fix_deferred or
-  will_not_fix): 15 triaged 2026-10-20 and 5 owner-accepted 2026-11-08 (sqlite
-  `CVE-2026-119373`/`119374`/`119379`, zlib1g `CVE-2026-76844`/`85091`). Each carries a dated
-  reason and a revisit-by date (2026-11-20 or 2026-12-08).
+- 11 remain from the 2026-10-20 triage and the 2026-11-08 owner acceptance; 9 earlier entries
+  no longer present in the current base were deleted.
+- 22 were owner-accepted 2026-12-24 (17 Kerberos `libkrb5`/`libgssapi-krb5-2`, 3 sqlite, 1 glibc,
+  1 dpkg), published 2026-10-30 to 2026-12-17.
+- All 33 were re-verified 2026-12-24 and carry revisit-by **2027-01-15**, or the next base-digest
+  bump, whichever is first.
 - The 6 temporary cooldown exceptions accepted 2026-11-08 are all cleared (A1's follow-up round,
   2026-12-24): pyasn1 `CVE-2026-119194` to `119197` by the 0.6.5 bump, and `CVE-2026-84782`
-  (openssl/libssl3) plus `CVE-2026-109518` (apt) by the base digest bump to
-  `python:3.12.16-slim-bookworm` `sha256:44cf1793…` (pushed 2026-11-24).
+  (openssl/libssl3) plus `CVE-2026-109518` (apt) by the base digest bump.
+- **Owner exception to the 14-day cooldown (2026-12-24):** the `632b142d…` digest was taken
+  inside its cooldown (otherwise eligible 2027-01-02) because it is the only digest that clears
+  the fixable glibc/zstd/PAM/shadow/util-linux/zlib HIGH CVEs.
 
 The 14-day rule itself is unchanged. Fixable findings are otherwise fixed by bumping the base
 digest, never ignored.
 
-**Flag for re-review before E1:** `CVE-2026-84782` (HIGH, `libssl3` and `openssl`) is **reachable
-through Python's `ssl` module**; it is an accepted risk only until the base-digest bump. The
+**Flag for re-review before E1:** `CVE-2026-84782` (HIGH, `libssl3` and `openssl`, reachable
+through Python's `ssl` module) is now fixed by the base-digest bump. The 17 Kerberos CVEs accepted
+2026-12-24 should be re-checked for reachability before the image faces real traffic. The
 CRITICAL `CVE-2023-45853` (zlib, will_not_fix) and `CVE-2025-7458` (sqlite) remain no-fix. The
 emulator image is scanned advisory only (21 HIGH/CRITICAL at the time of writing, 19 with a
 fix); it is a local-only dev image.
@@ -432,7 +439,7 @@ Recorded in `plans/A2-production-terraform-authoring.md` § Inherited from A1:
 - **B.** Align the prod remote-state template (`infra/backend.tf.template`,
   `infra/backend.hcl.example`) to `use_lockfile = true`, dropping `dynamodb_table`, and decide
   whether the E1 bootstrap still needs a lock table (A1's answer for local: no).
-- **C.** ~~Clear the temporary cooldown exceptions~~ **Done** in A1's follow-up round (2026-12-24): pyasn1 0.6.5, and the base digest moved to `sha256:44cf1793…` (pushed 2026-11-24, newer than the `935c3c5b…` this row originally named); all 6 cooldown `.trivyignore` lines and the pyasn1 `xfail` are gone.
+- **C.** ~~Clear the temporary cooldown exceptions~~ **Done** in A1's follow-up round (2026-12-24): pyasn1 0.6.5, and the base digest moved to `sha256:632b142d…` (pushed 2026-12-19; taken inside the cooldown by owner exception, see above); all 6 cooldown `.trivyignore` lines and the pyasn1 `xfail` are gone.
 - Rows 3 and 4 (remote state; Terraform against an emulator) are resolved to A1's actual outcome:
   remote state landed on moto with S3-native locking; Terraform reconciles cleanly against moto
   (idempotent plan, destroy and re-apply).
