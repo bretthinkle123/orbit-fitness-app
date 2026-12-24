@@ -99,21 +99,9 @@ CVE-2026-85091
 
 # --- FIX EXISTS — blocked by 14-day cooldown (owner-accepted 2026-11-08, temporary) ---------------
 # NOT no-fix waivers: each of these HAS a fix that is still inside the 14-day dependency cooldown.
-# They are temporary. Bump on or after the stated date, then delete the line (and, for pyasn1, the
-# xfail in tests/unit/test_dependency_cve_floors.py). Owed to A2: plans/A2-production-terraform-authoring.md
+# They are temporary. Bump on or after the stated date, then delete the line. (The pyasn1 entries
+# were cleared by the 0.6.5 bump in A1's follow-up round.) Owed to A2: plans/A2-production-terraform-authoring.md
 # § Inherited from A1, row C.
-
-# CVE-2026-119194 (HIGH, fixed): pyasn1 0.6.4; fixed in 0.6.5, eligible 2026-11-10T06:33Z; bump on/after that date and delete this line.
-CVE-2026-119194
-
-# CVE-2026-119195 (HIGH, fixed): pyasn1 0.6.4; fixed in 0.6.5, eligible 2026-11-10T06:33Z; bump on/after that date and delete this line.
-CVE-2026-119195
-
-# CVE-2026-119196 (HIGH, fixed): pyasn1 0.6.4; fixed in 0.6.5, eligible 2026-11-10T06:33Z; bump on/after that date and delete this line.
-CVE-2026-119196
-
-# CVE-2026-119197 (HIGH, fixed): pyasn1 0.6.4; fixed in 0.6.5, eligible 2026-11-10T06:33Z; bump on/after that date and delete this line.
-CVE-2026-119197
 
 # CVE-2026-84782 (HIGH, fixed; reachable via Python ssl): openssl, libssl3 3.0.22-1~deb12u1; fixed in base python:3.12.16-slim-bookworm sha256:935c3c5b…, eligible 2026-11-19T17:07Z; bump the digest on/after that date and delete this line.
 CVE-2026-84782

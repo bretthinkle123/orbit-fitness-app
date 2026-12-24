@@ -410,11 +410,11 @@ The API image scan (HIGH and CRITICAL, gating) is clean with 26 CVE ids listed i
   will_not_fix): 15 triaged 2026-10-20 and 5 owner-accepted 2026-11-08 (sqlite
   `CVE-2026-119373`/`119374`/`119379`, zlib1g `CVE-2026-76844`/`85091`). Each carries a dated
   reason and a revisit-by date (2026-11-20 or 2026-12-08).
-- **6 temporary cooldown exceptions** (owner-accepted 2026-11-08) that DO have a fix, still
-  inside the 14-day dependency cooldown: pyasn1 `CVE-2026-119194` to `119197` (fix 0.6.5,
-  eligible 2026-11-10T06:33Z) and `CVE-2026-84782` (openssl/libssl3) plus `CVE-2026-109518`
-  (apt) (fix in base `python:3.12.16-slim-bookworm`, eligible 2026-11-19T17:07Z). These are
-  not no-fix waivers; see "Owed to A2" row C.
+- **2 temporary cooldown exceptions** (owner-accepted 2026-11-08) that DO have a fix:
+  `CVE-2026-84782` (openssl/libssl3) plus `CVE-2026-109518` (apt) (fix in base
+  `python:3.12.16-slim-bookworm`, eligible 2026-11-19T17:07Z). These are not no-fix waivers;
+  see "Owed to A2" row C. (The 4 pyasn1 exceptions, `CVE-2026-119194` to `119197`, were cleared
+  by the 0.6.5 bump in A1's follow-up round.)
 
 The 14-day rule itself is unchanged. Fixable findings are otherwise fixed by bumping the base
 digest, never ignored.
@@ -433,7 +433,7 @@ Recorded in `plans/A2-production-terraform-authoring.md` § Inherited from A1:
 - **B.** Align the prod remote-state template (`infra/backend.tf.template`,
   `infra/backend.hcl.example`) to `use_lockfile = true`, dropping `dynamodb_table`, and decide
   whether the E1 bootstrap still needs a lock table (A1's answer for local: no).
-- **C.** Clear the temporary cooldown exceptions (owner-accepted 2026-11-08). Bump `pyasn1` to 0.6.5 on/after 2026-11-10T06:33Z. Bump the base digest to `python:3.12.16-slim-bookworm` `sha256:935c3c5b…` on/after 2026-11-19T17:07Z. Then delete the 6 `.trivyignore` lines under "FIX EXISTS — blocked by 14-day cooldown" and the pyasn1 `xfail` in `tests/unit/test_dependency_cve_floors.py`.
+- **C.** Clear the temporary cooldown exceptions (owner-accepted 2026-11-08). **pyasn1: done** in A1's follow-up round (0.6.5; its 4 `.trivyignore` lines and the `xfail` are gone). Still owed: bump the base digest to `python:3.12.16-slim-bookworm` `sha256:935c3c5b…` (eligible since 2026-11-19T17:07Z), then delete the 2 remaining `.trivyignore` lines under "FIX EXISTS — blocked by 14-day cooldown".
 - Rows 3 and 4 (remote state; Terraform against an emulator) are resolved to A1's actual outcome:
   remote state landed on moto with S3-native locking; Terraform reconciles cleanly against moto
   (idempotent plan, destroy and re-apply).

@@ -15,11 +15,6 @@ from packaging.version import Version
 
 POETRY_LOCK = Path(__file__).resolve().parents[2] / "poetry.lock"
 
-_PYASN1_COOLDOWN = (
-    "pyasn1 0.6.5 (the only fixed release) was published 2026-10-27 and is inside the 14-day "
-    "dependency cooldown until 2026-11-10. Once it is bumped this XPASSes: delete the xfail mark."
-)
-
 CVE_FLOORS = [
     pytest.param("certifi", "2026.10.18", id="certifi-GHSA-6q48-6c7w-9gw2"),
     pytest.param("msgpack", "1.2.3", id="msgpack-GHSA-j586-36cw-2gc2"),
@@ -27,7 +22,6 @@ CVE_FLOORS = [
         "pyasn1",
         "0.6.5",
         id="pyasn1-GHSA-2qm8-x737-gmw5,9m75-vc3g-4x39,fm9c-5rcf-2q5p,mm57-4v3p-rchx",
-        marks=pytest.mark.xfail(strict=True, reason=_PYASN1_COOLDOWN),
     ),
 ]
 
