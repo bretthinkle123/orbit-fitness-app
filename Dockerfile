@@ -4,10 +4,11 @@
 # Firebase verification and real AWS endpoints; only docker-compose supplies local overrides.
 #
 # Both stages use the same multi-arch INDEX digest, the newest one at least 14 days old:
-# python:3.12.15-slim-bookworm, re-pushed 2026-10-21T11:07Z (registry re-checked 2026-11-08T04:35Z).
+# python:3.12.16-slim-bookworm, pushed 2026-11-24T19:03Z (history checked 2026-12-24 via
+# docker-library/repo-info; the next digest, 632b142d…, pushed 2026-12-19, is eligible 2027-01-02).
 # Bump the digest, never ignore a fixable CVE.
 
-FROM python:3.12-slim-bookworm@sha256:6a0e06f5ba0b373d051aabd3fffb9b873f27f9a2a3a14bcbe37dee6f0e3bbc70 AS builder
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 AS builder
 
 # Same Poetry pin as CI, so the lock is resolved identically in both places.
 ENV POETRY_VIRTUALENVS_IN_PROJECT=true \
@@ -28,7 +29,7 @@ RUN poetry install --only main --no-interaction \
     && /app/.venv/bin/python -m pip uninstall --yes pip
 
 
-FROM python:3.12-slim-bookworm@sha256:6a0e06f5ba0b373d051aabd3fffb9b873f27f9a2a3a14bcbe37dee6f0e3bbc70 AS runtime
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 AS runtime
 
 # Fixed uid/gid so file ownership is predictable and the user is never root.
 RUN groupadd --gid 10001 orbit \

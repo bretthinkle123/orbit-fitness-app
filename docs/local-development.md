@@ -410,11 +410,10 @@ The API image scan (HIGH and CRITICAL, gating) is clean with 26 CVE ids listed i
   will_not_fix): 15 triaged 2026-10-20 and 5 owner-accepted 2026-11-08 (sqlite
   `CVE-2026-119373`/`119374`/`119379`, zlib1g `CVE-2026-76844`/`85091`). Each carries a dated
   reason and a revisit-by date (2026-11-20 or 2026-12-08).
-- **2 temporary cooldown exceptions** (owner-accepted 2026-11-08) that DO have a fix:
-  `CVE-2026-84782` (openssl/libssl3) plus `CVE-2026-109518` (apt) (fix in base
-  `python:3.12.16-slim-bookworm`, eligible 2026-11-19T17:07Z). These are not no-fix waivers;
-  see "Owed to A2" row C. (The 4 pyasn1 exceptions, `CVE-2026-119194` to `119197`, were cleared
-  by the 0.6.5 bump in A1's follow-up round.)
+- The 6 temporary cooldown exceptions accepted 2026-11-08 are all cleared (A1's follow-up round,
+  2026-12-24): pyasn1 `CVE-2026-119194` to `119197` by the 0.6.5 bump, and `CVE-2026-84782`
+  (openssl/libssl3) plus `CVE-2026-109518` (apt) by the base digest bump to
+  `python:3.12.16-slim-bookworm` `sha256:44cf1793…` (pushed 2026-11-24).
 
 The 14-day rule itself is unchanged. Fixable findings are otherwise fixed by bumping the base
 digest, never ignored.
@@ -433,7 +432,7 @@ Recorded in `plans/A2-production-terraform-authoring.md` § Inherited from A1:
 - **B.** Align the prod remote-state template (`infra/backend.tf.template`,
   `infra/backend.hcl.example`) to `use_lockfile = true`, dropping `dynamodb_table`, and decide
   whether the E1 bootstrap still needs a lock table (A1's answer for local: no).
-- **C.** Clear the temporary cooldown exceptions (owner-accepted 2026-11-08). **pyasn1: done** in A1's follow-up round (0.6.5; its 4 `.trivyignore` lines and the `xfail` are gone). Still owed: bump the base digest to `python:3.12.16-slim-bookworm` `sha256:935c3c5b…` (eligible since 2026-11-19T17:07Z), then delete the 2 remaining `.trivyignore` lines under "FIX EXISTS — blocked by 14-day cooldown".
+- **C.** ~~Clear the temporary cooldown exceptions~~ **Done** in A1's follow-up round (2026-12-24): pyasn1 0.6.5, and the base digest moved to `sha256:44cf1793…` (pushed 2026-11-24, newer than the `935c3c5b…` this row originally named); all 6 cooldown `.trivyignore` lines and the pyasn1 `xfail` are gone.
 - Rows 3 and 4 (remote state; Terraform against an emulator) are resolved to A1's actual outcome:
   remote state landed on moto with S3-native locking; Terraform reconciles cleanly against moto
   (idempotent plan, destroy and re-apply).

@@ -28,9 +28,8 @@ AWS-0104
 # the Debian base image; the app source has no subprocess/os.system call, and the
 # container runs non-root. 20 CVE ids are in this no-fix category: 15 triaged 2026-10-20
 # (re-verified that day against python:3.12.15) plus 5 owner-accepted 2026-11-08 (listed below).
-# CVE-2026-84782 (libssl3/openssl, used by Python's ssl module) was originally in this category
-# but now HAS a fix in the next base digest; it sits in the "FIX EXISTS — blocked by 14-day
-# cooldown" section at the end of this file, not here.
+# CVE-2026-84782 (libssl3/openssl, used by Python's ssl module) was originally in this category;
+# it was fixed by the 2026-12-24 base digest bump (44cf1793…) and is no longer ignored.
 # Fixable findings are NOT listed in this section: they are fixed by bumping the base digest.
 # Revisit-by 2026-11-20 (15 original) / 2026-12-08 (5 newer), or on the next base-digest bump:
 # delete any line whose CVE now has a fix.
@@ -99,12 +98,6 @@ CVE-2026-85091
 
 # --- FIX EXISTS — blocked by 14-day cooldown (owner-accepted 2026-11-08, temporary) ---------------
 # NOT no-fix waivers: each of these HAS a fix that is still inside the 14-day dependency cooldown.
-# They are temporary. Bump on or after the stated date, then delete the line. (The pyasn1 entries
-# were cleared by the 0.6.5 bump in A1's follow-up round.) Owed to A2: plans/A2-production-terraform-authoring.md
-# § Inherited from A1, row C.
-
-# CVE-2026-84782 (HIGH, fixed; reachable via Python ssl): openssl, libssl3 3.0.22-1~deb12u1; fixed in base python:3.12.16-slim-bookworm sha256:935c3c5b…, eligible 2026-11-19T17:07Z; bump the digest on/after that date and delete this line.
-CVE-2026-84782
-
-# CVE-2026-109518 (HIGH, fixed): apt, libapt-pkg6.0 2.6.1; fixed in base python:3.12.16-slim-bookworm sha256:935c3c5b…, eligible 2026-11-19T17:07Z; bump the digest on/after that date and delete this line.
-CVE-2026-109518
+# They are temporary. Bump on or after the stated date, then delete the line. A1's follow-up
+# round (2026-12-24) cleared the original six: pyasn1 0.6.5 (4 entries) and the base digest bump
+# to 44cf1793… (openssl CVE-2026-84782, apt CVE-2026-109518).
