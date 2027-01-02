@@ -22,34 +22,37 @@ replacing the seeded placeholder levels, with level-up moments.
 2. Compare it with the standard for the user's gender and body weight → level 1–6 (Beginner, Novice,
    Intermediate, Advanced, Elite, World Class). This is the same six-step ladder C5 uses.
 3. Each muscle takes the first of these that applies:
-   1. **Measured:** the level of a lift that trains it directly and has a standard.
-   2. **Estimated:** the level of a compound lift it takes part in, labelled "Estimated from
-      deadlift", for example.
-   3. **Not enough data.**
+   1. **Measured:** a lift that trains it directly and has a full standard (C5's three open ones).
+   2. **Estimated from an isolation or machine lift** with a C5 provisional standard.
+   3. **Estimated from a compound lift** it takes part in.
+   4. **Not enough data.**
 
-**Starting map, using C5's three open standards** (planning reviews it):
+   Within a step, use the best-rated lift. Name the lift: "Estimated from hip thrust".
 
-| Muscle | Measured from | Estimated from | Better lift, if a usable standard is found |
+**Lifts for each muscle** (owner asked for more isolation work, 2027-01-02; planning reviews the list).
+All of them are in C3's exercise library:
+
+| Muscle | Measured | Isolation and machine lifts | Compound fallback |
 |---|---|---|---|
-| Chest | Bench | | |
-| Quads | Squat | | |
-| Glutes | Squat, deadlift | | |
-| Lower back | Deadlift | | |
-| Hamstrings | | Deadlift | Romanian deadlift, leg curl |
-| Triceps | | Bench | Triceps pushdown |
-| Shoulders | | Bench | Overhead press |
-| Traps | | Deadlift | Shrug |
-| Lats | | Deadlift | Row, pull-up, pulldown |
-| Forearms | | Deadlift (grip) | Reverse curl, hammer curl |
-| Core | | Squat, deadlift | |
-| Calves | | Squat (weak link) | Calf raise |
-| Biceps | | None of the three | Curl, row, pull-up |
+| Chest | Bench | Chest press machine, dumbbell press, cable fly, pec deck | |
+| Shoulders | | Overhead press, dumbbell shoulder press, lateral raise, rear-delt fly | Bench |
+| Triceps | | Triceps pushdown, overhead extension, skull crusher, close-grip bench | Bench |
+| Biceps | | Barbell curl, dumbbell curl, preacher curl, cable curl | Row, pull-up* |
+| Forearms | | Reverse curl, hammer curl, wrist curl | Deadlift (grip) |
+| Traps | | Shrug, upright row | Deadlift |
+| Lats | | Lat pulldown, pull-up, barbell row, seated cable row | Deadlift |
+| Lower back | Deadlift | Back extension, good morning | |
+| Core | | Cable crunch, ab crunch machine | Squat, deadlift |
+| Glutes | Squat, deadlift | Hip thrust, glute bridge | |
+| Quads | Squat | Leg press, leg extension, hack squat | |
+| Hamstrings | | Romanian deadlift, lying leg curl, seated leg curl | Deadlift |
+| Calves | | Standing calf raise, seated calf raise | Squat (weak link) |
 
-- **Forearms:** reverse and hammer curls replace the deadlift estimate as soon as C5 has a standard it
-  may use. Until then they are logged and their e1RM is shown, but they do not set the color. A
-  deadlift with straps says little about grip, so the app notes this.
-- **Biceps** work in rows and pull-ups, not in the three lifts with open standards, so they stay "Not
-  enough data" until a usable standard is found. Never make up a ratio to fill the gap.
+\* Counts only once rows or pull-ups have a provisional standard themselves.
+
+- **A listed lift sets a color only when C5 has a standard for it.** Until then it is logged with its
+  e1RM and personal progress, and the muscle uses the next step down.
+- **Grip:** a deadlift with straps says little about forearms, so the app notes this.
 - **Estimates look different:** the same level color with a dashed outline or similar mark, plus the
   word "Estimated" in the row and VoiceOver. They do not trigger level-up moments.
 - **No guessing.** A muscle with neither kind of rating shows **"Not enough data"** in a neutral color. That
@@ -89,12 +92,14 @@ replacing the seeded placeholder levels, with level-up moments.
   levels the dataset predicts.
 - Many light sets do not raise a level; one heavier qualifying set does.
 - New user, no weigh-in, or no weighted sets → "Not enough data", no crash, no invented level.
-- A rated deadlift and no other data gives forearms an "Estimated from deadlift" level; biceps stay
-  unrated. A measured level always replaces an estimate.
+- A rated deadlift and no other data gives forearms an "Estimated from deadlift" level.
+- With provisional standards in place, a leg press rates quads for someone who never squats, and a
+  curl rates biceps. Adding a squat then replaces the leg-press estimate.
+- A lift with no standard never sets a color, but its progress is still shown.
 - A new best lift crossing a threshold triggers one level-up; a body-weight change does not.
 - The M/W figure switch changes the drawing only, never a level.
 - The trained-today glow is unchanged and works on unrated muscles.
 - Cases live in JSON under `tests/fixtures/` (standing rule 6).
 
 ## Size
-Medium: backend mapping, one migration, and iOS work for the unrated state and the explanation view.
+Medium-large: backend mapping, one migration, and iOS work for the unrated state and the explanation view.

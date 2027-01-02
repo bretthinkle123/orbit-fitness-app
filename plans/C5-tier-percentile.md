@@ -21,7 +21,8 @@ user's actual lifts instead of stored display defaults.
     study. Later testing (LeSuer et al., 1997, 67 untrained students) reportedly found that all seven
     formulas tested underestimated the deadlift. Accuracy falls above about 10 reps, and a set
     stopped well short of failure reads low.
-  - **Rules:** use sets of 1–10 reps only; take the best e1RM in the window; handle per-hand dumbbell
+  - **Rules:** use sets of 1–10 reps only, including isolation lifts, so a usual set of 12–15 is logged
+    but not rated (the app says a heavier set of 10 or fewer will be); take the best e1RM in the window; handle per-hand dumbbell
     weights and body-weight lifts using C3's load type.
 - **Strength standards: built from OpenPowerlifting** (https://www.openpowerlifting.org), a database of
   powerlifting meet results. Its FAQ says all of its data is released into the public domain. Credit
@@ -30,12 +31,29 @@ user's actual lifts instead of stored display defaults.
     result per lift. Group by sex and body weight, and turn the results into percentiles.
   - **Cross-check** against the published norms from similar data: van den Hoek et al., 2024, J Sci Med
     Sport 27(10):734–742 (https://pubmed.ncbi.nlm.nih.gov/39060209/).
-  - **It covers only squat, bench press and deadlift.** C4 handles the other muscles.
+  - **It covers only squat, bench press and deadlift.** Other lifts use provisional standards, below.
   - **It describes people who enter meets**, who are stronger than most gym-goers. Say "compared with
     drug-tested competitors", and set the six level cut-offs in-run so a normal trainee does not sit
     at Beginner for years. The cut-offs are our own choice; document them as that.
   - Ships as a small static table via migration. Commit the script, the snapshot date and the
     filters, not the full download.
+- **Provisional standards for isolation and machine lifts** (owner decision, 2027-01-02), so that more
+  muscles can be rated. C4 lists the lifts.
+  - Each one is Orbit's own table, set from at least one published study that reports one-rep maxes by
+    sex along with body weight. Record the study, its sample size and how the six levels were set. **A
+    lift with no source gets no standard**; it is tracked only.
+  - Always labelled "Estimated". They feed C4's muscle levels only, never the headline tier or the
+    percentile, because small studies cannot support "Top 22%".
+  - **Leads found on 2027-01-02, from search summaries only. Read each paper before using a number:**
+
+    | Lift | Lead | Concern |
+    |---|---|---|
+    | Hip thrust | Trained men averaged a 189 kg max at 78.8 kg body weight (19 men); another study, 164 kg at 73.3 kg (7 men) | Tiny samples; women's figures not found |
+    | Leg press | Single-leg study of adults 20–80: about 1.3 × body weight for men and 1.2 × for women aged 20–39 | One leg at a time; machines differ |
+    | Curl, triceps pushdown, lat pulldown, leg extension, leg curl | PMC9219326, one-rep maxes on Keiser machines | Column labels unconfirmed; one machine brand |
+    | Calf raise, shrug, reverse curl, hammer curl, lateral raise, others | None found yet | Keep searching, or get permission from a source below |
+  - **Machines and cables are not equal.** Pulleys and sled angles change the real load, so the same
+    number can mean different strength at two gyms. Say so on the lift's detail view.
 - **Not used without permission:** Strength Level (has reverse-curl, calf-raise and shrug tables built
   from its users' lifts) and ExRx (Lon Kilgore's tables). No reuse licence was found for either. A paid
   licence needs the owner's explicit approval. Never copy or scrape their numbers.
@@ -80,9 +98,10 @@ user's actual lifts instead of stored display defaults.
 - No data → locked state (never fabricated).
 - Bodyweight-staleness rule enforced.
 - e1RM cases: 1 rep returns the weight lifted; 185 × 8 → about 230; 11+ reps give no estimate.
+- Every provisional standard names its source; none feeds the headline tier or percentile.
 - The standards table can be rebuilt from the committed script and named snapshot.
 - Formula and dataset provenance/licence recorded in docs and shown in the app.
 - UI strings unchanged in shape.
 
 ## Size
-Medium once C3 exists; dataset sourcing/licensing is the long pole.
+Medium-large once C3 exists; dataset sourcing/licensing is the long pole.

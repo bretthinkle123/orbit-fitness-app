@@ -45,6 +45,10 @@ where the logging UX is already open, avoids a third schema pass.
   - Owner-scoped
   - Validated (name length-bound, `muscle_tag` from the fixed 13-group allowlist, scheme
     bounds)
+- **Built-in exercise library:** the app has only Push Day's five exercises today. Seed the common
+  lifts, including every one in [C4](C4-muscle-derivation.md)'s table (leg press, hip thrust, triceps
+  pushdown, curls, calf raises and so on). Each has its main muscle, helper muscles and how its weight
+  is entered. Global and read-only, searchable by name and muscle; users can still add their own.
 - **Scheduling model**: block/week labels plus an active-program pointer. Full
   periodization calendars can wait.
 - **Train screen**: program picker, builder UI, per-set weight/rep entry. These are
@@ -67,7 +71,8 @@ where the logging UX is already open, avoids a third schema pass.
 - Build → schedule → log a session end-to-end (XCUITest in the Simulator against the A1
   stack).
 - Edit-after-log preserves history (the version test — the load-bearing one).
-- Seeded program is read-only; caps enforced; cross-owner requests 404.
+- A user can find leg press in the library, add it to a program and log 3 sets with weight and reps.
+- Seeded program and library are read-only; caps enforced; cross-owner requests 404.
 - Per-set performed data persists and feeds the day's score/body derivations.
 
 ## Size
