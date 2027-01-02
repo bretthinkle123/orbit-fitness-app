@@ -37,9 +37,9 @@ user's actual lifts instead of stored display defaults.
     at Beginner for years. The cut-offs are our own choice; document them as that.
   - Ships as a small static table via migration. Commit the script, the snapshot date and the
     filters, not the full download.
-- **Provisional standards for more free-weight and body-weight lifts** (owner decision, 2027-01-02), so
-  that more muscles can be rated. C4 lists the lifts. **No machine or cable lifts, and no studies that
-  used them:** the load differs between gyms.
+- **Provisional standards for more lifts** (owner decision, 2027-01-02), so that more muscles can be
+  rated: barbell, dumbbell, cable and body-weight lifts. C4 lists them. **No machine lifts, and no
+  machine-based studies.**
   - Each one is Orbit's own table, set from at least one published study that reports one-rep maxes by
     sex along with body weight. Record the study, its sample size and how the six levels were set. **A
     lift with no source gets no standard**; it is tracked only.
@@ -50,16 +50,18 @@ user's actual lifts instead of stored display defaults.
     | Lift | Lead | Concern |
     |---|---|---|
     | Hip thrust | Trained men averaged a 189 kg max at 78.8 kg body weight (19 men); another study, 164 kg at 73.3 kg (7 men) | Tiny samples; women's figures not found |
+    | Lat pulldown | PMC4234755 (open access): 8 men averaged an 81 kg max at 82 kg body weight, 11 women 44 kg at 60 kg. A second study (35 men, 23 women): 0.93 × and 0.55 × body weight | Small samples |
+    | Curl | The PMC4234755 table also lists a biceps curl max | Value and equipment not seen yet; drop it if a machine |
+    | Up to 15 lifts | Zenodo dataset 3253731 (https://zenodo.org/records/3253731): 3–7 rep maxes and body measurements for 28 people | Licence, lifts, equipment and sex split unconfirmed |
     | Overhead press | 15 men and 15 women, maxes relative to body weight | Push press and jerks, not a strict press, so not usable as is |
-    | Curl, row, Romanian deadlift, calf raise, shrug, reverse curl, hammer curl, lateral raise, others | No usable free-weight figures by sex found yet | Keep searching, or get permission from a source below |
-  - **Expect few at first.** Until sources are found, most muscles use C4's compound fallback and biceps
-    stay unrated. Decide at run start whether that is enough or permission is worth pursuing.
-- **Not used without permission:** Strength Level (has reverse-curl, calf-raise and shrug tables built
-  from its users' lifts) and ExRx (Lon Kilgore's tables). No reuse licence was found for either. A paid
-  licence needs the owner's explicit approval. Never copy or scrape their numbers.
+    | Pushdown, row, dumbbell lifts, calf raise, shrug, reverse and hammer curls, lateral raise, others | No usable figures by sex found yet | Keep searching free sources |
+  - **Expect few at first.** Muscles without a sourced lift use C4's compound fallback.
+- **Free sources only** (owner decision, 2027-01-02): openly licensed or public-domain data, and
+  published studies. No paid data, and no asking companies for permission. That rules out Strength
+  Level and ExRx: free to read, but no reuse licence was found. Never copy or scrape their numbers.
 - **Confirm at run start.** These facts came from search results on 2027-01-02; the original pages
   were blocked by the WebFetch allowlist. Read the OpenPowerlifting licence and column definitions,
-  the LeSuer and Brzycki papers, and Strength Level's and ExRx's terms before relying on them.
+  the LeSuer and Brzycki papers, the Zenodo licence and every study above before relying on them.
 - **"How is this calculated?"** screen: the formula, the data source and date, who the user is being
   compared with, and the limits above.
 - **Choosing the standards.** `profiles.gender` defaults to "m" for everyone, and Body's M/W switch
