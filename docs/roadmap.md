@@ -151,6 +151,9 @@ Until the owner explicitly decides to go live:
 - **C3 — Program builder + workout logging.** User-owned programs, and saving performed
   sets (weight × reps), which C4/C5 need. The biggest run.
   → [plans/C3-program-builder.md](../plans/C3-program-builder.md)
+- **C3.5 — Progress page.** A fifth tab showing one week at a time: daily calories against target,
+  average macros, weight trend and workouts completed.
+  → [plans/C3.5-progress-page.md](../plans/C3.5-progress-page.md)
 - **C4 — Muscle progression.** Body levels derived from lift history.
   → [plans/C4-muscle-derivation.md](../plans/C4-muscle-derivation.md)
 - **C5 — Strength tier & percentile.** Makes "Intermediate II / Top 22%" real; needs
@@ -239,17 +242,6 @@ local (see E1's cost model).
 - **App icon + bundled fonts** — the icon slot is empty and the fonts fall back to the system
   ones (`ios/Orbit/Resources/Fonts/FONTS-TODO.md`). Any C run on the Mac can do it; due by P1,
   and the icon is required for E3.
-- **Tracking page** — the owner wants weekly tracking on its own page, separate from the food log
-  (2027-01-01).
-  - **First version (owner decision):** one week at a time, with arrows to earlier weeks: calories
-    per day against target, average protein/carbs/fat, weight trend, and workouts completed.
-  - **Exists today:** Home's 30-day weight sparkline and weekly change; Train's week strip; one
-    day's food totals. Nothing shows food across days, or weights older than 30 days.
-  - **Needs:** bounded week-scoped reads for food and weight (`GET /weight` is fixed at 30 days
-    ending today). Averages must not count unlogged days or blank macros as zero.
-  - **Still open:** placement (lean: a fifth tab, Track; or opened from Home) and timing (lean: its
-    own run right after C3). Write a brief in `plans/` once both are decided.
-  - It is the deliberate exception to the "analytics dashboards" exclusion below.
 - **Macro-split % editor UX** (reconciling the design's "40P·35C·25F" copy) — with C7.
 
 ## Deferred beyond go-live (decided 2026-09-17; revisit deliberately)
@@ -268,7 +260,7 @@ local (see E1's cost model).
   equivalent-privacy-login requirement; Sign in with Apple is the easy compliance path.
 - Offline queue/local sync — the one consciously closed architectural door; it would be
   a client rearchitecture (P1's on-device app never syncs, so it does not reopen this)
-- Analytics dashboards beyond the depicted cards and the tracking page (small items, above)
+- Analytics dashboards beyond the depicted cards and the Progress page (C3.5)
 - Android/web frontends
 
 _(Payments/subscriptions are not excluded: the monetization decision sits at the go-live

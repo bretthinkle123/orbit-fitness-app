@@ -27,7 +27,7 @@ The run also closes two greenfield gaps: nothing below account erasure can be ed
   This replaces the design export's two-view log.
 - All 24 hours can be reached by scrolling, with about 8-12 hours on screen at once.
 - Foods can be logged ahead for later the same day.
-- Weekly tracking belongs on a separate tracking page, not in the food log (see the roadmap).
+- Weekly tracking belongs on the Progress page ([C3.5](C3.5-progress-page.md)), not in the food log.
 - At least 10 entries a day, at any hours.
 - Saved entries can be edited, not only deleted and re-added.
 - Both foods and saved meals exist, and both are reusable.
@@ -179,7 +179,7 @@ Unit conversion, scaling by amount, meal totals, blank-macro handling and roundi
 
 ## Out of scope
 - Search, barcode and label reading (C2)
-- Weekly tracking (the tracking page; roadmap small item)
+- Weekly tracking (the Progress page, C3.5)
 - Copying a previous day or hour (possible later small item)
 - Sharing foods or meals between users
 

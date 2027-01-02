@@ -31,6 +31,8 @@ weekly ("Coach adjusts Mon").
   - Macro grams are re-derived from the user's split preference, captured by the
     **macro-split % editor this run adds** (roadmap small item): % edits convert to grams
     at save, gram targets stay canonical, reconciling the design's "40P·35C·25F" copy.
+  - Every adjustment is written to C3.5's `target_history`, so past weeks on the Progress page keep
+    the target they had.
   - Every adjustment produces a human-readable "why" string (the banner).
 - **Incomplete macros:** C1 allows calories-only entries. TDEE uses calories, so they count in full;
   never treat a blank macro as 0 g in macro advice.
