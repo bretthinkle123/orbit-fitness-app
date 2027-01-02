@@ -1,10 +1,9 @@
 # C3 — Program builder + workout logging
 
-_Phase C (features, local + Simulator), run 3 of 8. The biggest run on the roadmap. It is
-the hard prerequisite for [C5](C5-tier-percentile.md) (strength tiers) and a strong
-accuracy boost for [C4](C4-muscle-derivation.md) (muscle levels): it introduces
-performed-set logging (weight × reps). C4 keeps a set-count fallback for toggle-only
-sets, where no weight was entered. Consumed by
+_Phase C (features, local + Simulator), run 3 of 9. The biggest run on the roadmap. It is
+the hard prerequisite for [C5](C5-tier-percentile.md) (strength tiers) and
+[C4](C4-muscle-derivation.md) (muscle levels): it introduces performed-set logging (weight × reps).
+Sets ticked off without a weight still count as done but cannot earn a strength rating. Consumed by
 requirements-elicitation + planning at run start._
 
 **Terminology:** "workout logging" here means users **saving the workouts they performed**
@@ -24,8 +23,7 @@ importantly, they log what they actually lifted.
    - **Standing rule 1:** user-owned `programs`/`exercises` rows join the `erase.py`
      cascade, the AC5 erasure test and the owner_uid registry in this run. Owner-NULL seed
      rows stay outside the cascade.
-   - If no earlier run (a B2 consent/key table, or C1's shared-keys option) has built
-     the registry, **this run builds it**, along with its export ∪ erase parity test.
+   - The registry should already exist (B2 or C1b). If not, **this run builds it**, along with its export ∪ erase parity test.
 2. **Exercise immutability/versioning (the history-integrity trap).** `set_events` has an
    FK to `exercises`, and the prescribed weight/reps live on the exercise row. If a user
    edits "Bench 100 lb → 110 lb" in place, their history silently rewrites.
@@ -36,7 +34,9 @@ importantly, they log what they actually lifted.
 
 ## Performed-set logging
 `set_events` gains `performed_weight_kg`/`performed_reps`, nullable so toggle-only stays
-valid; canonical metric per convention. This is the data C4 and C5 need. Adding it here,
+valid; canonical metric per convention. This is the data C4 and C5 need.
+Each exercise also records how its weight is entered (total, per hand, or body weight plus added
+weight) and an optional link to a standard lift; without these, C5 cannot compare lifts fairly. Adding it here,
 where the logging UX is already open, avoids a third schema pass.
 
 ## Scope
@@ -45,6 +45,11 @@ where the logging UX is already open, avoids a third schema pass.
   - Owner-scoped
   - Validated (name length-bound, `muscle_tag` from the fixed 13-group allowlist, scheme
     bounds)
+- **Built-in exercise library:** the app has only Push Day's five exercises today. Seed the common
+  lifts, including every one named in [C4](C4-muscle-derivation.md), machines and cables too (leg press,
+  hip thrust, triceps pushdown, curls, calf raises and so on). Each has its main muscle, helper
+  muscles, equipment type and how its weight is entered. Machine lifts are marked as not used
+  for strength ratings. Global and read-only, searchable by name and muscle; users can still add their own.
 - **Scheduling model**: block/week labels plus an active-program pointer. Full
   periodization calendars can wait.
 - **Train screen**: program picker, builder UI, per-set weight/rep entry. These are
@@ -67,7 +72,10 @@ where the logging UX is already open, avoids a third schema pass.
 - Build → schedule → log a session end-to-end (XCUITest in the Simulator against the A1
   stack).
 - Edit-after-log preserves history (the version test — the load-bearing one).
-- Seeded program is read-only; caps enforced; cross-owner requests 404.
+- A user can find leg press in the library, add it to a program and log 3 sets with weight and reps.
+- The library contains every lift C4 names, each with its equipment type and weight entry; two 50 lb
+  dumbbells logged per hand are not mistaken for a 50 lb total.
+- Seeded program and library are read-only; caps enforced; cross-owner requests 404.
 - Per-set performed data persists and feeds the day's score/body derivations.
 
 ## Size

@@ -1,6 +1,6 @@
 # C8 — Rank progression / gamification
 
-_Phase C (features, local + Simulator), run 8 of 8. Reads C4's level events and C3's
+_Phase C (features, local + Simulator), run 9 of 9. Reads C4's level events and C3's
 performed-set history ([C4](C4-muscle-derivation.md), [C3](C3-program-builder.md)), and
 degrades fine without them. Consumed by requirements-elicitation + planning at run start._
 

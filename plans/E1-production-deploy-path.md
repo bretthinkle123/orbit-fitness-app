@@ -54,6 +54,11 @@ with rollback and someone-is-watching wiring — the launch prerequisite.
   image, its own small handler and role). Confirm the advisory lock, and that it runs
   before the alias shifts.
 - Staging data policy (synthetic only; never prod restores).
+- Staging lifetime: **decided (owner, 2027-01-01)** — applied only when needed, then destroyed.
+  "Merge → staging deploy" in the acceptance sketch therefore runs only during a session, and the
+  staging-dependent workflows stay off between sessions.
+- **Old app versions.** Once published, users keep old builds after the API changes. Decide the
+  rule before launch. Lean: additive-only API changes, plus a minimum-supported-version check.
 
 ## Security / compliance notes
 Re-model the deferred compute-topology STRIDE rows (plan §Accepted risks); Checkov on all
@@ -76,7 +81,7 @@ stack A2 authored is applied once, by hand:
 - A **Lambda concurrency quota increase** (to ≥ ~110). New accounts often start at 10,
   and reserved concurrency (A2's DB-connection cap) needs ≥ 100 left unreserved. File it
   on day one, because it can take time. Check whether a free-plan account can get it.
-- The S3 state bucket + DynamoDB lock table (`infra/backend.hcl.example`)
+- The S3 state bucket (`infra/backend.hcl.example`; S3-native locking, per A2 row B)
 - The GitHub OIDC identity provider + the `deploy_role_arn` / `ops_role_arn` roles
 
 **GitHub settings (the agent's token cannot write Actions variables or secrets):**
@@ -121,7 +126,7 @@ stack A2 authored is applied once, by hand:
 |---|---|
 | Original brief: staging + prod at parity (NAT gateway, ALB, Fargate, RDS, ElastiCache, WAF, KMS/Secrets/logs). Fargate-era figure; the Lambda switch drops the ALB and Fargate lines, and A2 re-estimates. | ~$200/mo if left running (~$110 prod + ~$89 staging) |
 | Same topology, **applied only while working, then `terraform destroy`** | ~$0.27/hr — about $6 for a full day |
-| **Lean single-env prod — the go-live target (2026-09-19):** Lambda + a CloudFront/Function-URL front door (API Gateway has no always-free tier; REST API ~$3.50/M requests), NAT instance, single-AZ `db.t4g.micro` RDS, free-tier hosted Redis instead of ElastiCache, SSM instead of Secrets Manager | ~$20–25/mo; add ~$8–10 for standalone WAF (common + IP-reputation rules; Bot Control extra), or ~$0 if CloudFront's flat-rate Free plan fits |
+| **Lean single-env prod — the go-live target (2026-09-19):** Lambda + a CloudFront/Function-URL front door (API Gateway has no always-free tier; REST API ~$3.50/M requests), NAT instance, single-AZ `db.t4g.micro` RDS, free-tier hosted Redis instead of ElastiCache, Secrets Manager (~$0.40/mo per secret) | ~$20–25/mo; add ~$8–10 for standalone WAF (common + IP-reputation rules; Bot Control extra), or ~$0 if CloudFront's flat-rate Free plan fits |
 
 Items with no free tier: NAT gateway (~$33/mo), ALB (~$16), ElastiCache (~$12),
 WAF (~$10), RDS (~$14 for single-AZ `db.t4g.micro` + 20 GB), public IPv4 addresses

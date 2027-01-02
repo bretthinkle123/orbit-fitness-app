@@ -32,9 +32,9 @@ declared retention policy is enforced by machinery rather than by promise.
   localhost.
 - **Format**: JSON (machine-readable satisfies Art. 20); one file per table + a manifest.
 - **Enumerate from the shared owner_uid-table registry, never a hand list.** The registry
-  is built by whichever run first added an owner-scoped table (B2, C1 or C3). By this run it
+  is built by whichever run first added an owner-scoped table (B2 or C1b). By this run it
   covers greenfield's five tables plus every Phase C addition that exists:
-  `day_activity`, `tdee_estimates`, user-owned `programs`/`exercises`, `level_events`,
+  `foods`, `saved_meals`/`saved_meal_items`, logged meals, `target_history`, `day_activity`, `tdee_estimates`, user-owned `programs`/`exercises`, `level_events`,
   `strength_scores`, `progression`/`progression_events`, plus any B2 consent/key table
   and any C1 idempotency table.
   The registry's parity test asserts export ∪ erase covers all owner_uid tables, so

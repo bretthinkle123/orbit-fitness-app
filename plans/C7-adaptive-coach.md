@@ -1,6 +1,6 @@
 # C7 — Adaptive diet coach (TDEE / weekly macro adjustments)
 
-_Phase C (features, local + Simulator), run 7 of 8. [C6](C6-healthkit-activity.md)
+_Phase C (features, local + Simulator), run 8 of 9. [C6](C6-healthkit-activity.md)
 (HealthKit) improves its accuracy. Consumed by requirements-elicitation + planning at run
 start._
 
@@ -31,7 +31,11 @@ weekly ("Coach adjusts Mon").
   - Macro grams are re-derived from the user's split preference, captured by the
     **macro-split % editor this run adds** (roadmap small item): % edits convert to grams
     at save, gram targets stay canonical, reconciling the design's "40P·35C·25F" copy.
+  - Every adjustment is written to C3.5's `target_history`, so past weeks on the Progress page keep
+    the target they had.
   - Every adjustment produces a human-readable "why" string (the banner).
+- **Incomplete macros:** C1 allows calories-only entries. TDEE uses calories, so they count in full;
+  never treat a blank macro as 0 g in macro advice.
 - **Guards**:
   - No adjustment with fewer than N logged days / M weigh-ins
   - A max step per week
@@ -43,7 +47,7 @@ weekly ("Coach adjusts Mon").
 ## Architecture decision (the real one): where the weekly job runs
 This is the first *scheduled* (weekly, stateful) computation in the system.
 - **Lazy compute, decided for the local phase** (following the lazy-compute precedent
-  [C4](C4-muscle-derivation.md) set): on `GET /fuel`, check whether an adjustment is
+  [C5](C5-tier-percentile.md) set): on `GET /fuel`, check whether an adjustment is
   due. No new infrastructure; work is bounded per user.
 - The infrastructure-native alternative (EventBridge Scheduler → deployed compute) only
   exists once E1 is live. Revisit it then if scale warrants.

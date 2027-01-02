@@ -38,6 +38,10 @@ app-store-submission-requirements skill is the checklist authority)._
   (wired in E1) before submitting. The TestFlight round is also where the **real-device
   checks the Simulator couldn't do** are discharged: C2's live camera barcode scanning
   and C6's HealthKit with real Watch/iPhone-motion data.
+- **App Review access:** a working demo account with sample data, and its credentials in the
+  review notes. Every screen sits behind sign-in, so reviewers cannot test without one.
+- **Launch basics to confirm:** app icon, bundled fonts, and the forgot-password flow (roadmap
+  small items) have landed.
 - Export compliance answer (standard encryption exemption — flag already set).
 
 ## Key decisions
@@ -56,9 +60,9 @@ app-store-submission-requirements skill is the checklist authority)._
   - the Purchase History privacy label (authored during the run itself, verified here)
 - Photo-button presentation at launch (hide vs "coming soon")
 - Phased release %
-- Launch markets. If EU is included: GDPR lawful-basis/consent readiness is covered by
-  B2's consent work, and the Art. 20 export already exists (D1); confirm both with
-  counsel.
+- Launch markets. If EU is included: complete the Digital Services Act trader-status declaration in
+  App Store Connect. GDPR lawful-basis/consent readiness is covered by B2's consent work, and the
+  Art. 20 export already exists (D1); confirm both with counsel.
 
 ## Acceptance sketch
 `store-compliance.sh` full pass; label ⇄ manifest ⇄ actual-collection three-way match

@@ -1,6 +1,6 @@
 # C6 — HealthKit activity (real calories-burned source)
 
-_Phase C (features, local + Simulator), run 6 of 8. Makes "Burned +412" and the burn rate
+_Phase C (features, local + Simulator), run 7 of 9. Makes "Burned +412" and the burn rate
 real, and materially improves [C7](C7-adaptive-coach.md)'s TDEE accuracy (do this before
 the coach). Consumed by requirements-elicitation + planning at run start._
 

@@ -1,6 +1,7 @@
 # Roadmap — ordered feature runs after greenfield
 
-_Last updated 2026-09-19: compute target set to AWS Lambda (A2/E1); StoreKit monetization
+_Last updated 2027-01-02: food logger expanded (C1/C2), Progress page added (C3.5), muscle levels moved to
+strength standards with C5 before C4, and P1, Orbit Personal, added after Phase C. 2026-09-19: compute target set to AWS Lambda (A2/E1); StoreKit monetization
 specced, unscheduled. 2026-09-17: reordered local-first. The single source of truth for what runs
 after the greenfield run, **in execution order**. One pipeline run per entry; each starts
 with `requirements-elicitation` reading its brief in [`plans/`](../plans/). The entries
@@ -44,11 +45,17 @@ verify (and fix) that machine's readiness to run this pipeline and build/test th
 
 ## Development posture: local-first until an explicit go-live decision
 
-The owner's goal is learning — building the app, and building and *maintaining* AWS
-infrastructure. Until the owner explicitly decides to go live:
+The owner has two goals (updated 2027-01-01):
+1. **Orbit:** learn by building the app, and by building and *maintaining* its AWS
+   infrastructure, then release it on the App Store.
+2. **Orbit Personal (P1):** a free, on-device version for the owner's own iPhone.
+
+Until the owner explicitly decides to go live:
 - **Every run through Phase D runs entirely locally:** the iOS Simulator + the Firebase
-  Auth emulator + the A1 local stack (docker-compose Postgres/Redis + LocalStack for the
+  Auth emulator + the A1 local stack (docker-compose Postgres/Redis + moto for the
   AWS APIs + Terraform `envs/local`). Cost: $0.
+- **One exception: P1 (Orbit Personal)** installs a separate on-device app on the owner's own
+  iPhone. It uses no AWS, Firebase or App Store, so it is not a go-live.
 - **All functionality works locally before anything App Store.** Phase E (deploy,
   live monitoring, App Store) is parked; its briefs keep their full go-live detail,
   including the cost model and the manual bootstrap steps in
@@ -66,9 +73,8 @@ infrastructure. Until the owner explicitly decides to go live:
    - register the table in the shared owner_uid-table registry
 
    The registry and its export ∪ erase parity test are built by **whichever run first
-   adds an owner-scoped table**. That is expected to be **C3 — program builder**. It
-   comes earlier if **B2** stores consent records or per-user data keys in a new table,
-   or if **C1 — entry management** takes its "shared idempotency-keys table" option.
+   adds an owner-scoped table**. That is expected to be **C1b — foods and saved meals**. It
+   comes earlier if **B2** stores consent records or per-user data keys in a new table.
    (B1's `audit_events` is keyed by hashed uid and decides its own erasure basis.)
    Whichever run gets there first owns building it. D1's export reuses it.
 
@@ -95,7 +101,16 @@ infrastructure. Until the owner explicitly decides to go live:
 5. **Live-only honesty.** An acceptance item that only real AWS or a physical device can
    prove (IAM enforcement, network routing, alarm delivery, real camera, real HealthKit
    data) is **never faked locally**. It is recorded in the run's brief/PR as owed to the
-   named Phase E run, which proves it.
+   named Phase E run, which proves it. P1 may check the camera and HealthKit on the owner's
+   iPhone earlier; that is useful evidence, but E3 still proves them in the Orbit build.
+6. **Keep P1 possible.** P1 swaps the backend for on-device storage behind
+   `APIClientProtocol`, so every run that touches iOS or calculation logic must:
+   - route all new data access through `APIClientProtocol`; no networking, Firebase or
+     backend-URL code in `Screens/`, `Components/`, `Figures/`, `Space/` or `AppStore`
+   - put the input/expected-output cases for calculations (score, levels, tiers, coach,
+     streaks) in language-neutral JSON under `tests/fixtures/`, so Swift can be checked
+     against the same cases
+   - not build any Personal code; that is P1's job
 
 ## Run order
 
@@ -125,20 +140,29 @@ infrastructure. Until the owner explicitly decides to go live:
 
 **Phase C — Features** (all local + Simulator)
 
-- **C1 — Entry management.** Edit/delete saved meals and weigh-ins, plus idempotency
-  keys (no double-saved meal on a network retry).
+- **C1 — Food logging core.** Two sub-runs. **C1a:** a food log grouped by hour, with the weekday
+  on top; type in any food (10+ entries a day), edit and delete entries, delete weigh-ins, and idempotency keys (no double-saved entry on a network
+  retry). **C1b:** your own foods, saved meals made of foods, amounts in g/oz/fl oz/servings, and
+  recents.
   → [plans/C1-entry-management.md](../plans/C1-entry-management.md)
 - **C2 — Food logging integrations.** Search + **USDA FoodData Central** (free API key,
   called by the backend), then barcode scan (USDA-only; a miss → prefilled manual
   entry), then on-device nutrition-label OCR. Meal photos are deferred.
   → [plans/C2-food-logging-integrations.md](../plans/C2-food-logging-integrations.md)
 - **C3 — Program builder + workout logging.** User-owned programs, and saving performed
-  sets (weight × reps), which C4/C5 need. The biggest run.
+  sets (weight × reps), which C4/C5 need, plus a built-in exercise library. The biggest run.
   → [plans/C3-program-builder.md](../plans/C3-program-builder.md)
-- **C4 — Muscle progression.** Body levels derived from lift history.
+- **C3.5 — Progress page.** A fifth tab showing one week at a time: daily calories against target,
+  average macros, weight trend and workouts completed.
+  → [plans/C3.5-progress-page.md](../plans/C3.5-progress-page.md)
+- **C5 — Strength tier & percentile** (runs before C4). Makes "Intermediate II / Top 22%" real, using
+  strength standards for the user's gender and body weight; needs C3's performed-set data.
+  Free sources only: OpenPowerlifting for squat, bench and deadlift, published studies for others.
+  → [plans/C5-tier-percentile.md](../plans/C5-tier-percentile.md)
+- **C4 — Muscle levels.** Body levels from C5's strength standards, not training volume. Rated
+  by barbell, dumbbell, cable and body-weight lifts, never machines; compound lifts fill in where a
+  muscle has no standard of its own. Muscles without enough data say so.
   → [plans/C4-muscle-derivation.md](../plans/C4-muscle-derivation.md)
-- **C5 — Strength tier & percentile.** Makes "Intermediate II / Top 22%" real; needs
-  C3's performed-set data. → [plans/C5-tier-percentile.md](../plans/C5-tier-percentile.md)
 - **C6 — HealthKit activity.** Real "Burned +N", using Simulator sample data; before the
   coach. → [plans/C6-healthkit-activity.md](../plans/C6-healthkit-activity.md)
 - **C7 — Adaptive diet coach (TDEE engine).** Lazy weekly compute, verified against
@@ -147,6 +171,13 @@ infrastructure. Until the owner explicitly decides to go live:
   → [plans/C7-adaptive-coach.md](../plans/C7-adaptive-coach.md)
 - **C8 — Rank progression.** Streaks, orbit ranks, planet/ring unlocks.
   → [plans/C8-rank-progression.md](../plans/C8-rank-progression.md)
+
+**Phase P — Personal build** (the owner's iPhone; never published)
+
+- **P1 — Orbit Personal.** A second Xcode target in this repo that stores everything on the
+  phone, with no login or backend. Shares all screens with Orbit; the App Store app and the
+  AWS plan are unchanged. Not a prerequisite for Phase D or E.
+  → [plans/P1-orbit-personal.md](../plans/P1-orbit-personal.md)
 
 **Phase D — Pre-live hardening** (local)
 
@@ -209,6 +240,13 @@ local (see E1's cost model).
     persisted).
 - **Pagination** — when history views or scale demand it (likely with C3's program lists
   or a history screen; bounded windows suffice until then).
+- **Forgot-password flow** — the app has no way to reset a password, so a user who forgets
+  theirs loses access. Needed before launch. Firebase sends the email; the work is a small
+  sign-in screen addition with a response that never reveals whether an account exists.
+  Fold into C1a. Orbit only.
+- **App icon + bundled fonts** — the icon slot is empty and the fonts fall back to the system
+  ones (`ios/Orbit/Resources/Fonts/FONTS-TODO.md`). Any C run on the Mac can do it; due by P1,
+  and the icon is required for E3.
 - **Macro-split % editor UX** (reconciling the design's "40P·35C·25F" copy) — with C7.
 
 ## Deferred beyond go-live (decided 2026-09-17; revisit deliberately)
@@ -226,8 +264,8 @@ local (see E1's cost model).
 - MFA + social login. Adding social login triggers Apple's guideline-4.8
   equivalent-privacy-login requirement; Sign in with Apple is the easy compliance path.
 - Offline queue/local sync — the one consciously closed architectural door; it would be
-  a client rearchitecture
-- Analytics dashboards beyond the depicted cards
+  a client rearchitecture (P1's on-device app never syncs, so it does not reopen this)
+- Analytics dashboards beyond the depicted cards and the Progress page (C3.5)
 - Android/web frontends
 
 _(Payments/subscriptions are not excluded: the monetization decision sits at the go-live
