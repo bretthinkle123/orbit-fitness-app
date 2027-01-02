@@ -239,6 +239,10 @@ local (see E1's cost model).
 - **App icon + bundled fonts** — the icon slot is empty and the fonts fall back to the system
   ones (`ios/Orbit/Resources/Fonts/FONTS-TODO.md`). Any C run on the Mac can do it; due by P1,
   and the icon is required for E3.
+- **Tracking page** — the owner wants weekly tracking on its own page, separate from the food log
+  (2027-01-01). Not specced: contents, placement (the app has Home, Fuel, Train and Body tabs) and
+  run are still to be decided with the owner. It is the deliberate exception to the "analytics
+  dashboards" exclusion below.
 - **Macro-split % editor UX** (reconciling the design's "40P·35C·25F" copy) — with C7.
 
 ## Deferred beyond go-live (decided 2026-09-17; revisit deliberately)
@@ -257,7 +261,7 @@ local (see E1's cost model).
   equivalent-privacy-login requirement; Sign in with Apple is the easy compliance path.
 - Offline queue/local sync — the one consciously closed architectural door; it would be
   a client rearchitecture (P1's on-device app never syncs, so it does not reopen this)
-- Analytics dashboards beyond the depicted cards
+- Analytics dashboards beyond the depicted cards and the tracking page (small items, above)
 - Android/web frontends
 
 _(Payments/subscriptions are not excluded: the monetization decision sits at the go-live

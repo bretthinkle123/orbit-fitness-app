@@ -23,7 +23,11 @@ The run also closes two greenfield gaps: nothing below account erasure can be ed
 
 ## Decisions already made (owner, 2027-01-01)
 - **The food log is grouped by hour only.** No Breakfast/Lunch/Dinner grouping and no "Meals / By
-  hour" toggle. The day of the week is at the top. This replaces the design export's two-view log.
+  hour" toggle. One day at a time, with the day of the week at the top and arrows to change day.
+  This replaces the design export's two-view log.
+- All 24 hours can be reached by scrolling, with about 8-12 hours on screen at once.
+- Foods can be logged ahead for later the same day.
+- Weekly tracking belongs on a separate tracking page, not in the food log (see the roadmap).
 - At least 10 entries a day, at any hours.
 - Saved entries can be edited, not only deleted and re-added.
 - Both foods and saved meals exist, and both are reusable.
@@ -40,9 +44,16 @@ The run also closes two greenfield gaps: nothing below account erasure can be ed
     day. The app is pinned to today, so viewing other days is new; `GET /fuel` already takes a
     `day_key`.
   - **Timeline:** reuse `HourTimeline`, with each hour's entries and calorie total.
-  - **Show every entry.** `HourTimeline` draws only 6 AM–9 PM and silently drops anything outside it,
-    though those calories still count. Keep that as the default range, extend it to cover any hour
-    with an entry and the current hour, and make every hour of the day reachable.
+  - **All 24 hours, scrollable.** `HourTimeline` draws only 6 AM–9 PM and silently drops anything
+    outside it, though those calories still count. Draw midnight to 11 PM instead. Today opens with
+    the current hour in view once the user is at the log.
+  - **Density: 8-12 hours on screen** when hours are empty or hold one food, on the design's
+    402 × 874 pt frame at the default text size. An empty hour is one compact row of at least 44 pt
+    (the minimum hit target), so 12 rows need about 530 pt. Hours with several foods grow, and large
+    Dynamic Type sizes show fewer; never shrink text or targets to hit the count.
+  - **Layout:** the log scrolls with the Fuel page (no scroll area inside another), and the day
+    header stays pinned. Move the Scan/Photo/Search/Label row above the log, or it ends up below
+    24 hours. Remove the paged view's fixed height.
   - **Retire `MealCard`, the toggle and `meal_group`** from the UI, API and schema. `GET /fuel`
     returns one time-ordered list instead of a dictionary of groups. Existing entries keep their
     times. Name every affected test, including the smoke test's quick-add identifiers.
@@ -51,10 +62,10 @@ The run also closes two greenfield gaps: nothing below account erasure can be ed
 - **Add a food by hand.** A + on every hour adds to that hour; the main "Add food" button uses the
   current hour. Both are always available. Form: name, calories, protein, carbs, fat, time. Changing
   an entry's time moves it to that hour.
-- **Planning ahead (confirm with the owner).** The owner described logging fries before eating them
-  and removing them if uneaten, but the API rejects future times. Lean: allow food entries at any
-  time through the end of the current local day, counted in the totals straight away. Food entries
-  only; weight and sets still reject the future. Update the CLAUDE.md convention in the same run.
+- **Planning ahead.** The API rejects future times today. Allow food entries at any time through the
+  end of the current local day, counted in the totals straight away; an uneaten food is removed from
+  the log. Validate against the user's local day, not the server's. Food entries only: weight and
+  sets still reject the future. Update the CLAUDE.md timestamp convention in the same run.
 - **Only name and calories are required.** `POST /fuel/entries` requires all three macros today, so
   this needs a schema change and nullable columns. A blank macro shows as "not entered", never 0,
   and a day containing one marks its macro totals as incomplete.
@@ -140,6 +151,8 @@ Unit conversion, scaling by amount, meal totals, blank-macro handling and roundi
 - Ten different typed-in foods in one day, several in the same hour: all saved, shown, counted
   in the totals, and still there after a relaunch (XCUITest).
 - The header shows the right weekday; moving to yesterday and back shows each day's own entries.
+- Scrolling reaches every hour from midnight to 11 PM, and 8-12 mostly empty hours fit on screen.
+- A food logged for later today saves and counts; one dated tomorrow → 4xx.
 - Foods logged at 5 AM and 11 PM both appear. Editing an entry's time moves it to the new hour.
 - No Breakfast/Lunch/Snacks/Dinner grouping remains in the UI or API.
 - A food with calories only saves, and shows its macros as not entered.
@@ -164,6 +177,7 @@ Unit conversion, scaling by amount, meal totals, blank-macro handling and roundi
 
 ## Out of scope
 - Search, barcode and label reading (C2)
+- Weekly tracking (the tracking page; roadmap small item)
 - Copying a previous day or hour (possible later small item)
 - Sharing foods or meals between users
 
