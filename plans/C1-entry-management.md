@@ -18,12 +18,13 @@ The run also closes two greenfield gaps: nothing below account erasure can be ed
 - **Saved meal:** a reusable, named group of foods with amounts (a cheeseburger = bun + cheese +
   patty).
 - **Entry:** a food eaten on a given day, in an amount.
-- **Meal group:** Breakfast, Lunch, Snacks or Dinner (the existing `meal_group`). Never call this a
-  "meal" in code or UI copy, where it would collide with saved meals. The Fuel screen's existing
-  "Meals" tab label needs a decision for the same reason.
+- **Meal group:** the existing Breakfast/Lunch/Snacks/Dinner field (`meal_group`). This run retires
+  it; "meal" then only ever means a saved meal.
 
 ## Decisions already made (owner, 2027-01-01)
-- At least 10 entries a day, in any mix of meal groups.
+- **The food log is grouped by hour only.** No Breakfast/Lunch/Dinner grouping and no "Meals / By
+  hour" toggle. The day of the week is at the top. This replaces the design export's two-view log.
+- At least 10 entries a day, at any hours.
 - Saved entries can be edited, not only deleted and re-added.
 - Both foods and saved meals exist, and both are reusable.
 - Amounts in grams and ounces (the owner uses a food scale), fluid ounces for liquids, or servings.
@@ -34,8 +35,26 @@ The run also closes two greenfield gaps: nothing below account erasure can be ed
 - Deleting a food that saved meals use names those meals and asks for confirmation first.
 
 ## C1a — Entries
-- **Add a food by hand (build first).** An "Add food" button on every meal group that stays visible
-  once the group has entries. Form: name, calories, protein, carbs, fat, meal group, time.
+- **Hourly food log (build first).**
+  - **Day header:** the weekday and date ("Friday, January 1"), with arrows to the previous and next
+    day. The app is pinned to today, so viewing other days is new; `GET /fuel` already takes a
+    `day_key`.
+  - **Timeline:** reuse `HourTimeline`, with each hour's entries and calorie total.
+  - **Show every entry.** `HourTimeline` draws only 6 AM–9 PM and silently drops anything outside it,
+    though those calories still count. Keep that as the default range, extend it to cover any hour
+    with an entry and the current hour, and make every hour of the day reachable.
+  - **Retire `MealCard`, the toggle and `meal_group`** from the UI, API and schema. `GET /fuel`
+    returns one time-ordered list instead of a dictionary of groups. Existing entries keep their
+    times. Name every affected test, including the smoke test's quick-add identifiers.
+  - **Time zones:** decide in-run how an entry keeps its hour after travel. Lean: store the local
+    time it was logged at, so a 7 PM dinner stays at 7 PM.
+- **Add a food by hand.** A + on every hour adds to that hour; the main "Add food" button uses the
+  current hour. Both are always available. Form: name, calories, protein, carbs, fat, time. Changing
+  an entry's time moves it to that hour.
+- **Planning ahead (confirm with the owner).** The owner described logging fries before eating them
+  and removing them if uneaten, but the API rejects future times. Lean: allow food entries at any
+  time through the end of the current local day, counted in the totals straight away. Food entries
+  only; weight and sets still reject the future. Update the CLAUDE.md convention in the same run.
 - **Only name and calories are required.** `POST /fuel/entries` requires all three macros today, so
   this needs a schema change and nullable columns. A blank macro shows as "not entered", never 0,
   and a day containing one marks its macro totals as incomplete.
@@ -69,7 +88,7 @@ The run also closes two greenfield gaps: nothing below account erasure can be ed
 - **Log a saved meal:** change amounts, skip a food or add one for that day only. The saved meal is
   not changed. The whole meal saves, or none of it does.
 - **Display:** one line with the meal's total, expanding to its foods; each can be edited or
-  deleted. Expansion works with VoiceOver, and the By-hour view follows the same rule.
+  deleted. Expansion works with VoiceOver, and the whole meal sits under one hour.
 - **Recents:** recently logged foods and saved meals, prefilled with the last amount used. They take
   over from the three seeded quick-adds once the user has history.
 - **Two different removals, worded differently:**
@@ -85,7 +104,7 @@ The run also closes two greenfield gaps: nothing below account erasure can be ed
   C2 adds its source, external id and barcode.
 - `saved_meals` and `saved_meal_items` (food, amount, unit).
 - `food_entries` gains amount and unit, and an optional link to a **logged-meal** row holding the
-  meal's name, day, meal group and time. Existing rows stay valid.
+  meal's name, day and time. `meal_group` is dropped. Existing rows stay valid.
 - **Editing a food** updates the saved meals that use it. **Deleting a food** in use names
   the affected meals, asks for confirmation, then removes it from them.
 - **Bounded:** caps on foods per user, saved meals per user and foods per meal, with a hard LIMIT on
@@ -118,8 +137,11 @@ Unit conversion, scaling by amount, meal totals, blank-macro handling and roundi
 
 ## Acceptance sketch
 **C1a**
-- Ten different typed-in foods in one day, several in the same meal group: all saved, shown, counted
+- Ten different typed-in foods in one day, several in the same hour: all saved, shown, counted
   in the totals, and still there after a relaunch (XCUITest).
+- The header shows the right weekday; moving to yesterday and back shows each day's own entries.
+- Foods logged at 5 AM and 11 PM both appear. Editing an entry's time moves it to the new hour.
+- No Breakfast/Lunch/Snacks/Dinner grouping remains in the UI or API.
 - A food with calories only saves, and shows its macros as not entered.
 - Edit → the entry and day totals update with no duplicate row; invalid values → 4xx.
 - Delete → row gone; day totals or weight trend update; audit event in the B1 sink.
@@ -142,8 +164,8 @@ Unit conversion, scaling by amount, meal totals, blank-macro handling and roundi
 
 ## Out of scope
 - Search, barcode and label reading (C2)
-- Copying a previous day or meal group (possible later small item)
+- Copying a previous day or hour (possible later small item)
 - Sharing foods or meals between users
 
 ## Size
-C1a: small-medium. C1b: medium-large.
+C1a: medium. C1b: medium-large.

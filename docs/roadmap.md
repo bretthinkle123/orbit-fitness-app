@@ -139,8 +139,8 @@ Until the owner explicitly decides to go live:
 
 **Phase C — Features** (all local + Simulator)
 
-- **C1 — Food logging core.** Two sub-runs. **C1a:** type in any food (10+ entries a day), edit and
-  delete entries, delete weigh-ins, and idempotency keys (no double-saved entry on a network
+- **C1 — Food logging core.** Two sub-runs. **C1a:** a food log grouped by hour, with the weekday
+  on top; type in any food (10+ entries a day), edit and delete entries, delete weigh-ins, and idempotency keys (no double-saved entry on a network
   retry). **C1b:** your own foods, saved meals made of foods, amounts in g/oz/fl oz/servings, and
   recents.
   → [plans/C1-entry-management.md](../plans/C1-entry-management.md)
