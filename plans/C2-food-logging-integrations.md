@@ -1,6 +1,6 @@
 # C2 — Food logging integrations (Search · Scan · Label)
 
-_Phase C (features, local + Simulator), run 2 of 8. Likely three sub-runs in this order:
+_Phase C (features, local + Simulator), run 2 of 9. Likely three sub-runs in this order:
 (a) text search + food database, (b) barcode scan, (c) nutrition-label OCR. Un-stubs
 three of the four `LogMethodButton`s greenfield ships inert; **Photo** stays stubbed
 (meal-photo recognition is deferred — see Out of scope). Consumed by

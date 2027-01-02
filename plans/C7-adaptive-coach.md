@@ -1,6 +1,6 @@
 # C7 — Adaptive diet coach (TDEE / weekly macro adjustments)
 
-_Phase C (features, local + Simulator), run 7 of 8. [C6](C6-healthkit-activity.md)
+_Phase C (features, local + Simulator), run 8 of 9. [C6](C6-healthkit-activity.md)
 (HealthKit) improves its accuracy. Consumed by requirements-elicitation + planning at run
 start._
 

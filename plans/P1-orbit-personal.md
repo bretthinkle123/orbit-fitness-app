@@ -42,7 +42,8 @@ ios/Orbit/
   conversion, meal totals, score, weight trend, and
   the C4, C5, C7 and C8 calculations, including C7's safety floor and under-eating guard. Check
   them against the shared JSON cases in `tests/fixtures/` (standing rule 6) so the two agree.
-- Seed data (foods, program, muscle levels) bundled with the app.
+- Seed data bundled with the app: starter foods, Push Day, C3's exercise library and C5's strength
+  standards. No seeded muscle levels; C4 removes them.
 - Data stays on the device, so the B1 audit trail, B2 field encryption and consent flow, rate limits
   and D1 export are not ported. Use iOS file protection for the store instead.
 - Export and restore of a backup file. The phone holds the only live copy, and deleting the app

@@ -1,6 +1,6 @@
 # C1 — Food logging core: entries, foods and meals
 
-_Phase C (features, local + Simulator), run 1 of 8. Two sub-runs, in order, as separate PRs:
+_Phase C (features, local + Simulator), run 1 of 9. Two sub-runs, in order, as separate PRs:
 **C1a** (entries) then **C1b** (foods, meals, amounts, recents). Consumed by
 requirements-elicitation + planning at run start. Expanded 2027-01-01 from "entry management"
 with the owner's food-logging decisions; the filename is unchanged so links keep working._

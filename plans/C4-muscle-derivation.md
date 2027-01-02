@@ -1,6 +1,6 @@
 # C4 — Muscle levels (from strength standards)
 
-_Phase C (features, local + Simulator). **Runs after [C5](C5-tier-percentile.md)**, whose strength
+_Phase C (features, local + Simulator), run 6 of 9. **Runs after [C5](C5-tier-percentile.md)**, whose strength
 standards and estimated-max calculation it reuses; the numbers keep their names. Also needs
 [C3](C3-program-builder.md)'s performed sets (weight × reps). Consumed by requirements-elicitation +
 planning at run start._

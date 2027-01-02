@@ -1,6 +1,6 @@
 # C5 — Strength tier & percentile engine
 
-_Phase C (features, local + Simulator). **Runs before [C4](C4-muscle-derivation.md)**, which uses its
+_Phase C (features, local + Simulator), run 5 of 9. **Runs before [C4](C4-muscle-derivation.md)**, which uses its
 standards for muscle levels (owner decision, 2027-01-01). Hard dependency on
 [C3](C3-program-builder.md)'s performed-set data (weight × reps); uses bodyweight from
 `weight_entries`. Consumed by requirements-elicitation + planning at run start._

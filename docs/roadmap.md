@@ -1,6 +1,7 @@
 # Roadmap — ordered feature runs after greenfield
 
-_Last updated 2027-01-01: added P1, Orbit Personal, after Phase C. 2026-09-19: compute target set to AWS Lambda (A2/E1); StoreKit monetization
+_Last updated 2027-01-02: food logger expanded (C1/C2), Progress page added (C3.5), muscle levels moved to
+strength standards with C5 before C4, and P1, Orbit Personal, added after Phase C. 2026-09-19: compute target set to AWS Lambda (A2/E1); StoreKit monetization
 specced, unscheduled. 2026-09-17: reordered local-first. The single source of truth for what runs
 after the greenfield run, **in execution order**. One pipeline run per entry; each starts
 with `requirements-elicitation` reading its brief in [`plans/`](../plans/). The entries
@@ -149,16 +150,18 @@ Until the owner explicitly decides to go live:
   entry), then on-device nutrition-label OCR. Meal photos are deferred.
   → [plans/C2-food-logging-integrations.md](../plans/C2-food-logging-integrations.md)
 - **C3 — Program builder + workout logging.** User-owned programs, and saving performed
-  sets (weight × reps), which C4/C5 need. The biggest run.
+  sets (weight × reps), which C4/C5 need, plus a built-in exercise library. The biggest run.
   → [plans/C3-program-builder.md](../plans/C3-program-builder.md)
 - **C3.5 — Progress page.** A fifth tab showing one week at a time: daily calories against target,
   average macros, weight trend and workouts completed.
   → [plans/C3.5-progress-page.md](../plans/C3.5-progress-page.md)
 - **C5 — Strength tier & percentile** (runs before C4). Makes "Intermediate II / Top 22%" real, using
   strength standards for the user's gender and body weight; needs C3's performed-set data.
+  Free sources only: OpenPowerlifting for squat, bench and deadlift, published studies for others.
   → [plans/C5-tier-percentile.md](../plans/C5-tier-percentile.md)
-- **C4 — Muscle levels.** Body levels from C5's strength standards, not training volume. Muscles
-  without enough data say so.
+- **C4 — Muscle levels.** Body levels from C5's strength standards, not training volume. Rated
+  by barbell, dumbbell, cable and body-weight lifts, never machines; compound lifts fill in where a
+  muscle has no standard of its own. Muscles without enough data say so.
   → [plans/C4-muscle-derivation.md](../plans/C4-muscle-derivation.md)
 - **C6 — HealthKit activity.** Real "Burned +N", using Simulator sample data; before the
   coach. → [plans/C6-healthkit-activity.md](../plans/C6-healthkit-activity.md)

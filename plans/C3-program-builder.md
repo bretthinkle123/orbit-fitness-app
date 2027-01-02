@@ -1,6 +1,6 @@
 # C3 — Program builder + workout logging
 
-_Phase C (features, local + Simulator), run 3 of 8. The biggest run on the roadmap. It is
+_Phase C (features, local + Simulator), run 3 of 9. The biggest run on the roadmap. It is
 the hard prerequisite for [C5](C5-tier-percentile.md) (strength tiers) and
 [C4](C4-muscle-derivation.md) (muscle levels): it introduces performed-set logging (weight × reps).
 Sets ticked off without a weight still count as done but cannot earn a strength rating. Consumed by
