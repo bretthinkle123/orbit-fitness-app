@@ -204,7 +204,8 @@ Secrets Manager, SSM, KMS, CloudWatch Logs, IAM, S3, SNS, DynamoDB.
 - **Observability Terraform**: SLO definitions, burn-rate alarms (the canary-rollback
   signal), SNS topics, synthetic canary definitions.
 - **Deploy/CI identity — `infra/bootstrap/`**: the GitHub OIDC provider, the deploy and
-  ops roles, and the S3 state bucket + DynamoDB lock table. This is the manual
+  ops roles, and the S3 state bucket (S3-native locking, no DynamoDB table unless row B
+  decides otherwise). This is the manual
   chicken-and-egg bootstrap E1 runs once. It is authored here and applied there.
 - **IAM throughout**: least-privilege policies for every role, written in full. Nothing
   enforces them until E1, so they get written carefully here.
@@ -220,6 +221,16 @@ Secrets Manager, SSM, KMS, CloudWatch Logs, IAM, S3, SNS, DynamoDB.
   (`DEPLOY_ENABLED` unset).
 - **Cost estimate** per environment (monthly and hourly) as a committed doc. It feeds
   E1's always-on vs apply-and-destroy decision.
+
+## Lean prod, temporary staging, and secrets (added 2027-01-01 audit)
+- **Decided (owner, 2027-01-01): staging runs only when needed.** E1's go-live target is a lean single
+  environment (~$20–25/mo), but this brief and E1's acceptance also describe staging + prod at
+  parity (~$200/mo, Fargate-era figure). So prod is authored lean through `.tfvars`; staging
+  is authored too, but applied only for a test session and then destroyed.
+- **Decided (owner, 2027-01-01): stay on Secrets Manager**, which `src/orbit/config/secrets.py` and
+  `modules/secrets` already use. SSM would save only about $1/mo and need a code change. Include
+  ~$0.40/mo per secret in the cost estimate: two app secrets plus the RDS-managed password.
+  Re-check prices at run start.
 
 ## Validation (the gates for an unapplied run)
 - `terraform validate` + `plan` on every root with `offline_validate=true`

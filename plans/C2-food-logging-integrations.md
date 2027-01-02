@@ -27,6 +27,8 @@ daily-utility upgrade and retention driver.
   quality) vs commercial APIs (Nutritionix/FatSecret: cost, licensing, uptime SLA).
 
 ## Sub-run (a) — Search + food database
+- **Reuse C1's food form.** Search results, barcode results, a barcode miss and label OCR all open
+  it prefilled, so there is one add/edit form in the app.
 - **New endpoint `GET /catalog/search?q=`** — **a new free-text input surface**:
   - Length-bound, pattern-sane query validation
   - Tier-2 uid-keyed rate limit (search is the abuse magnet)

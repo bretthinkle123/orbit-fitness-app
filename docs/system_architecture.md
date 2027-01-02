@@ -353,7 +353,7 @@ human approval gate on the `production` environment). It is still written agains
 greenfield-era ECS/ALB shape, and A2 rewrites it for Lambda: publish a version → a
 separate migration function (same image, own handler and role) → a CodeDeploy
 weighted-alias canary with alarm rollback.
-A1 adds `envs/local` (LocalStack); A2 authors the rest; E1 applies it:
+A1 adds `envs/local` (moto); A2 authors the rest; E1 applies it:
 
 ```mermaid
 flowchart LR
