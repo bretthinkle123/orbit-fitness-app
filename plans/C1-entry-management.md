@@ -74,6 +74,8 @@ The run also closes two greenfield gaps: nothing below account erasure can be ed
   validation as create; the entry's day does not change.
 - **Delete: `DELETE /fuel/entries/{id}`** and **`DELETE /weight/{id}`** (a mistyped weight distorts
   the 30-day trend). Hard deletes. iOS: swipe-to-delete with matching VoiceOver actions.
+  The app has no list of weigh-ins today, only Home's chart, so add a simple one (the 30-day window)
+  opened from Home's weight card.
 - **Idempotency keys** (api-edge-conventions) on `POST /fuel/entries` + `POST /weight`: a
   client-generated UUID header; a replay returns the original row (200), never a duplicate. C1b's
   log-a-meal call uses the same mechanism.

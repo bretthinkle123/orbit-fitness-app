@@ -240,9 +240,16 @@ local (see E1's cost model).
   ones (`ios/Orbit/Resources/Fonts/FONTS-TODO.md`). Any C run on the Mac can do it; due by P1,
   and the icon is required for E3.
 - **Tracking page** — the owner wants weekly tracking on its own page, separate from the food log
-  (2027-01-01). Not specced: contents, placement (the app has Home, Fuel, Train and Body tabs) and
-  run are still to be decided with the owner. It is the deliberate exception to the "analytics
-  dashboards" exclusion below.
+  (2027-01-01).
+  - **First version (owner decision):** one week at a time, with arrows to earlier weeks: calories
+    per day against target, average protein/carbs/fat, weight trend, and workouts completed.
+  - **Exists today:** Home's 30-day weight sparkline and weekly change; Train's week strip; one
+    day's food totals. Nothing shows food across days, or weights older than 30 days.
+  - **Needs:** bounded week-scoped reads for food and weight (`GET /weight` is fixed at 30 days
+    ending today). Averages must not count unlogged days or blank macros as zero.
+  - **Still open:** placement (lean: a fifth tab, Track; or opened from Home) and timing (lean: its
+    own run right after C3). Write a brief in `plans/` once both are decided.
+  - It is the deliberate exception to the "analytics dashboards" exclusion below.
 - **Macro-split % editor UX** (reconciling the design's "40P·35C·25F" copy) — with C7.
 
 ## Deferred beyond go-live (decided 2026-09-17; revisit deliberately)
