@@ -72,9 +72,8 @@ Until the owner explicitly decides to go live:
    - register the table in the shared owner_uid-table registry
 
    The registry and its export ∪ erase parity test are built by **whichever run first
-   adds an owner-scoped table**. That is expected to be **C3 — program builder**. It
-   comes earlier if **B2** stores consent records or per-user data keys in a new table,
-   or if **C1 — entry management** takes its "shared idempotency-keys table" option.
+   adds an owner-scoped table**. That is expected to be **C1b — foods and saved meals**. It
+   comes earlier if **B2** stores consent records or per-user data keys in a new table.
    (B1's `audit_events` is keyed by hashed uid and decides its own erasure basis.)
    Whichever run gets there first owns building it. D1's export reuses it.
 
@@ -140,9 +139,10 @@ Until the owner explicitly decides to go live:
 
 **Phase C — Features** (all local + Simulator)
 
-- **C1 — Entry management.** Type in any food (10+ entries a day), edit and delete saved meals,
-  delete weigh-ins, plus idempotency
-  keys (no double-saved meal on a network retry).
+- **C1 — Food logging core.** Two sub-runs. **C1a:** type in any food (10+ entries a day), edit and
+  delete entries, delete weigh-ins, and idempotency keys (no double-saved entry on a network
+  retry). **C1b:** your own foods, saved meals made of foods, amounts in g/oz/fl oz/servings, and
+  recents.
   → [plans/C1-entry-management.md](../plans/C1-entry-management.md)
 - **C2 — Food logging integrations.** Search + **USDA FoodData Central** (free API key,
   called by the backend), then barcode scan (USDA-only; a miss → prefilled manual
@@ -235,7 +235,7 @@ local (see E1's cost model).
 - **Forgot-password flow** — the app has no way to reset a password, so a user who forgets
   theirs loses access. Needed before launch. Firebase sends the email; the work is a small
   sign-in screen addition with a response that never reveals whether an account exists.
-  Fold into C1. Orbit only.
+  Fold into C1a. Orbit only.
 - **App icon + bundled fonts** — the icon slot is empty and the fonts fall back to the system
   ones (`ios/Orbit/Resources/Fonts/FONTS-TODO.md`). Any C run on the Mac can do it; due by P1,
   and the icon is required for E3.

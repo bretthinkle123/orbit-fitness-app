@@ -14,6 +14,9 @@ lives on the phone: no login, no backend, and no Mac needed day to day. The App 
   version of the data logic in every C run.
 - **One repo, two Xcode targets on `main`.** Not a fork, a second repo or a long-lived branch.
 - **Never published.** Personal use only.
+- **Food search and barcode scans ask USDA directly from the phone**, using the owner's own free API
+  key, entered in Settings and kept in the Keychain. Never commit a key. New lookups need internet;
+  saved foods, saved meals, recents and remembered barcodes work offline.
 
 ## Structure
 ```
@@ -35,7 +38,8 @@ ios/Orbit/
 
 ## Scope
 - On-device persistence (lean: SwiftData) for everything Phase C stores.
-- Swift versions of the backend logic the screens rely on: daily totals, score, weight trend, and
+- Swift versions of the backend logic the screens rely on: daily totals, unit
+  conversion, meal totals, score, weight trend, and
   the C4, C5, C7 and C8 calculations, including C7's safety floor and under-eating guard. Check
   them against the shared JSON cases in `tests/fixtures/` (standing rule 6) so the two agree.
 - Seed data (foods, program, muscle levels) bundled with the app.
@@ -49,8 +53,6 @@ ios/Orbit/
 - An install guide covering signing, Developer Mode and reinstalling.
 
 ## Open questions for run start
-- **Food search (C2).** The USDA key sits on the backend. Options: omit search, or let the owner
-  enter their own key, kept in the Keychain. Never commit a key.
 - **HealthKit (C6).** Confirm that a free Apple ID can sign the HealthKit capability.
 - **Which Phase C features to include.** Any can be dropped from Personal.
 - **Moving data to the App Store app later.** Out of scope unless asked for; keep the backup format
@@ -66,10 +68,11 @@ ios/Orbit/
 
 ## Acceptance sketch
 - On the owner's iPhone in airplane mode: log 10 typed-in foods, edit one, delete one,
-  log a workout, log weight, change
+  log a saved meal with one weight changed, scan a remembered barcode, log a workout, log weight, change
   theme, relaunch, and everything is still there.
+- Online: an unknown barcode is looked up through USDA with the owner's key.
 - Reinstalling over the top keeps the data; export, delete the app, reinstall and restore recovers it.
-- Orbit Personal contains no Firebase SDK, backend URL or login screen. Orbit contains no
+- Orbit Personal contains no Firebase SDK, Orbit backend URL or login screen. Orbit contains no
   `Personal/` code.
 - Orbit's existing test suites still pass after the `Cloud/` move.
 - Both apps are installed on one device at once without sharing data.

@@ -32,6 +32,8 @@ weekly ("Coach adjusts Mon").
     **macro-split % editor this run adds** (roadmap small item): % edits convert to grams
     at save, gram targets stay canonical, reconciling the design's "40P·35C·25F" copy.
   - Every adjustment produces a human-readable "why" string (the banner).
+- **Incomplete macros:** C1 allows calories-only entries. TDEE uses calories, so they count in full;
+  never treat a blank macro as 0 g in macro advice.
 - **Guards**:
   - No adjustment with fewer than N logged days / M weigh-ins
   - A max step per week

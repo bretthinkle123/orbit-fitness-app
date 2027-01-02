@@ -24,8 +24,7 @@ importantly, they log what they actually lifted.
    - **Standing rule 1:** user-owned `programs`/`exercises` rows join the `erase.py`
      cascade, the AC5 erasure test and the owner_uid registry in this run. Owner-NULL seed
      rows stay outside the cascade.
-   - If no earlier run (a B2 consent/key table, or C1's shared-keys option) has built
-     the registry, **this run builds it**, along with its export ∪ erase parity test.
+   - The registry should already exist (B2 or C1b). If not, **this run builds it**, along with its export ∪ erase parity test.
 2. **Exercise immutability/versioning (the history-integrity trap).** `set_events` has an
    FK to `exercises`, and the prescribed weight/reps live on the exercise row. If a user
    edits "Bench 100 lb → 110 lb" in place, their history silently rewrites.

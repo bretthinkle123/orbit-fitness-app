@@ -60,7 +60,7 @@ never contain the data values themselves.
   whether `audit_events` is erasure-exempt, with a recorded basis
   (security/legal-obligation), or deleted by hashed uid. Record the outcome in the
   lifecycle table either way. The owner_uid-table registry doesn't exist yet when B1
-  runs; whichever run later builds it (B2, C1 or C3) records `audit_events`' status there
+  runs; whichever run later builds it (B2 or C1b) records `audit_events`' status there
   (roadmap standing rule 1).
 
 ## Key decisions

@@ -18,7 +18,8 @@ daily-utility upgrade and retention driver.
   - Barcode coverage comes via the Branded Foods `gtinUpc` field; it is US-skewed.
   - It works for local development: the **backend** calls FDC over the internet, and the
     Simulator only ever talks to the local API. The key never ships in the app.
-- **Barcode miss → manual entry**, pre-filled with the scanned barcode. **Open Food Facts
+- **Barcode miss → manual entry**, pre-filled with the scanned barcode. The saved food keeps its
+  barcode, so the next scan finds it (owner, 2027-01-01). **Open Food Facts
   is not integrated.** It stays a documented later option (better international coverage;
   ODbL attribution/share-alike obligations to review if ever adopted).
 - **Meal-photo recognition is out of scope.** The server-side ML option costs money per
@@ -27,8 +28,13 @@ daily-utility upgrade and retention driver.
   quality) vs commercial APIs (Nutritionix/FatSecret: cost, licensing, uptime SLA).
 
 ## Sub-run (a) — Search + food database
-- **Reuse C1's food form.** Search results, barcode results, a barcode miss and label OCR all open
-  it prefilled, so there is one add/edit form in the app.
+- **Reuse C1's food form and food list.** Search results, barcode results, a barcode miss and label
+  OCR all open the form prefilled and editable, because a product can change before USDA's data
+  does. What the user saves becomes a normal C1b food: usable in saved meals, by weight, volume or
+  serving.
+- **Map USDA amounts to C1b's base amounts.** Keep the serving size and its unit (g or mL) and the
+  household serving text. Confirm in-run which values are per 100 g/mL and which are per serving;
+  mixing them up would silently log wrong numbers. Missing macros stay "not entered".
 - **New endpoint `GET /catalog/search?q=`** — **a new free-text input surface**:
   - Length-bound, pattern-sane query validation
   - Tier-2 uid-keyed rate limit (search is the abuse magnet)
@@ -41,7 +47,7 @@ daily-utility upgrade and retention driver.
 - **Tests never call FDC.** The provider facade is exercised against recorded fixture
   responses, so tests and CI are deterministic and offline. One opt-in live smoke check
   may exist for manual use.
-- **`food_entries` gains two columns** (an additive migration):
+- **`foods` and `food_entries` gain two columns** (an additive migration):
   - `source` — `manual|quick|search|scan|label`, nullable. Existing rows stay NULL
     (pre-integration legacy); greenfield's explicit-macros path maps to `manual`,
     quick-add to `quick`.
@@ -54,8 +60,12 @@ daily-utility upgrade and retention driver.
   label update rides the E3 submission. The camera is used on-device only; if frames
   never leave the device, the label impact is the usage string + manifest, not data
   collection.
-- **VisionKit/AVFoundation scanner** → barcode → FDC `gtinUpc` lookup via the backend;
-  a miss goes to prefilled manual entry.
+- **VisionKit/AVFoundation scanner** → barcode → **the user's own foods first**, then the FDC
+  `gtinUpc` lookup via the backend; a miss goes to prefilled manual entry or label OCR.
+- **Barcode memory:** `foods` gains a nullable barcode, unique per owner. A user's own correction
+  wins over USDA on later scans. Normalize UPC-A/EAN-13 so one product is not stored twice. The
+  barcode reveals what someone eats, so classify it with the food; if B2 encrypts it, decide how to
+  match it (a keyed hash, or filtering the bounded food list).
 - **New lookup endpoint** (e.g. `GET /catalog/barcode/{gtin}`) — another new input
   surface. Digits-only, length-bound GTIN validation (UPC-A/EAN-13 lengths); the same
   rate-limit tier, cache and provider facade as search. A miss returns a clean
@@ -89,6 +99,9 @@ daily-utility upgrade and retention driver.
 ## Acceptance sketch
 - Search returns bounded, cached results within the perf budget.
 - An entry created from search carries correct macros + `source` + `external_food_id`.
+- A USDA food weighed in grams gives correct macros (fixtures cover per-100 and per-serving data).
+- A missed barcode, filled in once, is found on the next scan without calling USDA; a corrected food
+  keeps the correction; one user's barcode foods are never visible to another.
 - Rate limit proven.
 - Provider outage (fixture-simulated) degrades to quick-add, never a 5xx.
 - Barcode endpoint rejects malformed GTINs (4xx); hit/miss flows pass XCUITest via the
