@@ -403,7 +403,7 @@ None of the following is claimed by any A1 acceptance criterion. Each is **owed 
 
 ## Accepted-risk scanner entries (`.trivyignore`)
 
-The API image scan (HIGH and CRITICAL, gating) is clean with 33 CVE ids listed in
+The API image scan (HIGH and CRITICAL, gating) is clean with 34 CVE ids listed in
 `.trivyignore`, all **with no fixed version available** in the Debian base (status affected,
 fix_deferred or will_not_fix). The base is `python:3.12.16-slim-bookworm` `sha256:632b142d…`
 (pushed 2026-12-19), which has **no fixable** HIGH/CRITICAL finding.
@@ -412,7 +412,9 @@ fix_deferred or will_not_fix). The base is `python:3.12.16-slim-bookworm` `sha25
   no longer present in the current base were deleted.
 - 22 were owner-accepted 2026-12-24 (17 Kerberos `libkrb5`/`libgssapi-krb5-2`, 3 sqlite, 1 glibc,
   1 dpkg), published 2026-10-30 to 2026-12-17.
-- All 33 were re-verified 2026-12-24 and carry revisit-by **2027-01-15**, or the next base-digest
+- CVE-2026-159452 (sqlite FTS5, published 2026-12-24, unfixed in debian 12 and 13, not reachable:
+  the app never loads SQLite) was owner-accepted 2027-01-01 after a CI re-run surfaced it.
+- The first 33 were re-verified 2026-12-24 and carry revisit-by **2027-01-15**, or the next base-digest
   bump, whichever is first.
 - The 6 temporary cooldown exceptions accepted 2026-11-08 are all cleared (A1's follow-up round,
   2026-12-24): pyasn1 `CVE-2026-119194` to `119197` by the 0.6.5 bump, and `CVE-2026-84782`
