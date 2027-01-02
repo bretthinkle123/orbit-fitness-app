@@ -37,8 +37,9 @@ user's actual lifts instead of stored display defaults.
     at Beginner for years. The cut-offs are our own choice; document them as that.
   - Ships as a small static table via migration. Commit the script, the snapshot date and the
     filters, not the full download.
-- **Provisional standards for isolation and machine lifts** (owner decision, 2027-01-02), so that more
-  muscles can be rated. C4 lists the lifts.
+- **Provisional standards for more free-weight and body-weight lifts** (owner decision, 2027-01-02), so
+  that more muscles can be rated. C4 lists the lifts. **No machine or cable lifts, and no studies that
+  used them:** the load differs between gyms.
   - Each one is Orbit's own table, set from at least one published study that reports one-rep maxes by
     sex along with body weight. Record the study, its sample size and how the six levels were set. **A
     lift with no source gets no standard**; it is tracked only.
@@ -49,11 +50,10 @@ user's actual lifts instead of stored display defaults.
     | Lift | Lead | Concern |
     |---|---|---|
     | Hip thrust | Trained men averaged a 189 kg max at 78.8 kg body weight (19 men); another study, 164 kg at 73.3 kg (7 men) | Tiny samples; women's figures not found |
-    | Leg press | Single-leg study of adults 20–80: about 1.3 × body weight for men and 1.2 × for women aged 20–39 | One leg at a time; machines differ |
-    | Curl, triceps pushdown, lat pulldown, leg extension, leg curl | PMC9219326, one-rep maxes on Keiser machines | Column labels unconfirmed; one machine brand |
-    | Calf raise, shrug, reverse curl, hammer curl, lateral raise, others | None found yet | Keep searching, or get permission from a source below |
-  - **Machines and cables are not equal.** Pulleys and sled angles change the real load, so the same
-    number can mean different strength at two gyms. Say so on the lift's detail view.
+    | Overhead press | 15 men and 15 women, maxes relative to body weight | Push press and jerks, not a strict press, so not usable as is |
+    | Curl, row, Romanian deadlift, calf raise, shrug, reverse curl, hammer curl, lateral raise, others | No usable free-weight figures by sex found yet | Keep searching, or get permission from a source below |
+  - **Expect few at first.** Until sources are found, most muscles use C4's compound fallback and biceps
+    stay unrated. Decide at run start whether that is enough or permission is worth pursuing.
 - **Not used without permission:** Strength Level (has reverse-curl, calf-raise and shrug tables built
   from its users' lifts) and ExRx (Lon Kilgore's tables). No reuse licence was found for either. A paid
   licence needs the owner's explicit approval. Never copy or scrape their numbers.

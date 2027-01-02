@@ -46,9 +46,10 @@ where the logging UX is already open, avoids a third schema pass.
   - Validated (name length-bound, `muscle_tag` from the fixed 13-group allowlist, scheme
     bounds)
 - **Built-in exercise library:** the app has only Push Day's five exercises today. Seed the common
-  lifts, including every one in [C4](C4-muscle-derivation.md)'s table (leg press, hip thrust, triceps
-  pushdown, curls, calf raises and so on). Each has its main muscle, helper muscles and how its weight
-  is entered. Global and read-only, searchable by name and muscle; users can still add their own.
+  lifts, including every one named in [C4](C4-muscle-derivation.md), machines and cables too (leg press,
+  hip thrust, triceps pushdown, curls, calf raises and so on). Each has its main muscle, helper
+  muscles, equipment type and how its weight is entered. Machine and cable lifts are marked as not
+  used for strength ratings. Global and read-only, searchable by name and muscle; users can still add their own.
 - **Scheduling model**: block/week labels plus an active-program pointer. Full
   periodization calendars can wait.
 - **Train screen**: program picker, builder UI, per-set weight/rep entry. These are

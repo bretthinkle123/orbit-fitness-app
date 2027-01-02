@@ -23,33 +23,39 @@ replacing the seeded placeholder levels, with level-up moments.
    Intermediate, Advanced, Elite, World Class). This is the same six-step ladder C5 uses.
 3. Each muscle takes the first of these that applies:
    1. **Measured:** a lift that trains it directly and has a full standard (C5's three open ones).
-   2. **Estimated from an isolation or machine lift** with a C5 provisional standard.
+   2. **Estimated from another free-weight or body-weight lift** with a C5 provisional standard.
    3. **Estimated from a compound lift** it takes part in.
    4. **Not enough data.**
 
    Within a step, use the best-rated lift. Name the lift: "Estimated from hip thrust".
 
-**Lifts for each muscle** (owner asked for more isolation work, 2027-01-02; planning reviews the list).
-All of them are in C3's exercise library:
+**Lifts that can rate each muscle** (owner asked for more isolation work, then excluded equipment that
+differs between gyms, 2027-01-02; planning reviews the list):
 
-| Muscle | Measured | Isolation and machine lifts | Compound fallback |
+| Muscle | Measured | Free-weight and body-weight lifts | Compound fallback |
 |---|---|---|---|
-| Chest | Bench | Chest press machine, dumbbell press, cable fly, pec deck | |
-| Shoulders | | Overhead press, dumbbell shoulder press, lateral raise, rear-delt fly | Bench |
-| Triceps | | Triceps pushdown, overhead extension, skull crusher, close-grip bench | Bench |
-| Biceps | | Barbell curl, dumbbell curl, preacher curl, cable curl | Row, pull-up* |
+| Chest | Bench | Dumbbell press, incline press | |
+| Shoulders | | Overhead press, dumbbell shoulder press, lateral raise, rear-delt raise | Bench |
+| Triceps | | Close-grip bench, skull crusher, dumbbell overhead extension | Bench |
+| Biceps | | Barbell curl, dumbbell curl, preacher curl (free weight) | Row, pull-up* |
 | Forearms | | Reverse curl, hammer curl, wrist curl | Deadlift (grip) |
-| Traps | | Shrug, upright row | Deadlift |
-| Lats | | Lat pulldown, pull-up, barbell row, seated cable row | Deadlift |
-| Lower back | Deadlift | Back extension, good morning | |
-| Core | | Cable crunch, ab crunch machine | Squat, deadlift |
-| Glutes | Squat, deadlift | Hip thrust, glute bridge | |
-| Quads | Squat | Leg press, leg extension, hack squat | |
-| Hamstrings | | Romanian deadlift, lying leg curl, seated leg curl | Deadlift |
-| Calves | | Standing calf raise, seated calf raise | Squat (weak link) |
+| Traps | | Barbell or dumbbell shrug, upright row | Deadlift |
+| Lats | | Pull-up, barbell row, dumbbell row | Deadlift |
+| Lower back | Deadlift | Good morning | |
+| Core | | Weighted sit-up | Squat, deadlift |
+| Glutes | Squat, deadlift | Barbell hip thrust, barbell glute bridge | |
+| Quads | Squat | Front squat, split squat | |
+| Hamstrings | | Romanian deadlift | Deadlift |
+| Calves | | Barbell or dumbbell calf raise | Squat (weak link) |
 
 \* Counts only once rows or pull-ups have a provisional standard themselves.
 
+- **Machines and cables never rate a muscle**, whatever the source: plate-loaded, pin-loaded, pulley
+  and Smith machines. Sled angles, pulleys and friction differ between gyms, so the same number can
+  mean different strength. This covers leg press, hack squat, leg extension, leg curl, chest press
+  machine, pec deck, cable fly, triceps pushdown, lat pulldown, seated cable row, cable curl, cable
+  crunch and machine calf raises. They can still be logged and count as workouts, with their own
+  progress history.
 - **A listed lift sets a color only when C5 has a standard for it.** Until then it is logged with its
   e1RM and personal progress, and the muscle uses the next step down.
 - **Grip:** a deadlift with straps says little about forearms, so the app notes this.
@@ -93,8 +99,9 @@ All of them are in C3's exercise library:
 - Many light sets do not raise a level; one heavier qualifying set does.
 - New user, no weigh-in, or no weighted sets → "Not enough data", no crash, no invented level.
 - A rated deadlift and no other data gives forearms an "Estimated from deadlift" level.
-- With provisional standards in place, a leg press rates quads for someone who never squats, and a
-  curl rates biceps. Adding a squat then replaces the leg-press estimate.
+- With provisional standards in place, a barbell curl rates biceps and a front squat rates quads for
+  someone who never back squats. Adding a back squat then replaces that estimate.
+- A heavy leg press, pushdown or other machine or cable set never changes a level.
 - A lift with no standard never sets a color, but its progress is still shown.
 - A new best lift crossing a threshold triggers one level-up; a body-weight change does not.
 - The M/W figure switch changes the drawing only, never a level.
