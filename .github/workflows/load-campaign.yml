@@ -37,6 +37,8 @@ concurrency:
 
 jobs:
   campaign:
+    # Inert until go-live, like deploy.yml: staging and the placeholders do not exist before then.
+    if: ${{ vars.DEPLOY_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -78,6 +80,7 @@ jobs:
             grafana/k6:latest run campaign.js
 
   scale-ceiling:
+    if: ${{ vars.DEPLOY_ENABLED == 'true' }}
     # PR P: push BEYOND the budget (a ramp to <CEILING_MAX_RPS>) to find the actual ceiling AND
     # prove the autoscaling policy fires. k6 aborts when p95/errors break — that abort IS the
     # measurement (the ceiling), so it does not fail the job; the deterministic check is that the
@@ -136,6 +139,7 @@ jobs:
           echo "autoscaling fired: $BEFORE → $AFTER tasks"
 
   failover:
+    if: ${{ vars.DEPLOY_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

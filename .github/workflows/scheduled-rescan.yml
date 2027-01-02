@@ -26,12 +26,15 @@ jobs:
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
       - name: OSV re-scan of main (new CVEs in already-pinned deps; honors osv-scanner.toml)
+        # Pinned by digest, the same one as pipeline-ci.yml's OSV step: the unpinned :latest
+        # dropped a flag this step used and the re-scan died without scanning. Bump both together.
         run: |
-          docker run --rm -v "$PWD:/src" -w /src ghcr.io/google/osv-scanner:latest \
-            scan --lockfile-scan-mode=all -r /src
+          docker run --rm -v "$PWD:/src" -w /src \
+            ghcr.io/google/osv-scanner@sha256:5116601dedc01c1c580eb92371883ec052fc4c13c3fbc109d621a63ac416d475 \
+            scan -r /src
       - name: Trivy image/fs re-scan (HIGH,CRITICAL vuln + new secret patterns)
         run: |
-          docker run --rm -v "$PWD:/src" -w /src aquasec/trivy:latest \
+          docker run --rm -v "$PWD:/src" -w /src aquasec/trivy:0.75.0@sha256:af6acf9a6b85dfe389a1941505c0ce9efef52a4719635e1a962f022a3d855daa \
             fs --scanners vuln,secret --exit-code 1 --severity HIGH,CRITICAL /src
       # A failure here is the alert. Wire GitHub → notification (or add an issue-on-failure step)
       # per the operator's channel; the point is that a stale-dependency CVE stops being invisible.
