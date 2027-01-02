@@ -21,3 +21,130 @@
 # the identical rationale, so both IaC scanners record the same accepted risk.
 # Re-evaluate when compute lands; this entry should be REMOVED then.
 AWS-0104
+
+# --- A1 API image (Dockerfile; python:3.12-slim-bookworm base) -------------------------------
+# Trivy image findings whose Debian status has NO FIXED VERSION available (affected,
+# fix_deferred or will_not_fix), triaged against orbit-api:local. Each is inherited from
+# the Debian base image; the app source has no subprocess/os.system call, and the
+# container runs non-root. 34 CVE ids are in this no-fix category: 11 still present from the
+# 2026-10-20 / 2026-11-08 triage, 22 owner-accepted 2026-12-24 and 1 owner-accepted 2027-01-01
+# (listed last). The first 33 were re-verified 2026-12-24 against python:3.12.16-slim-bookworm@sha256:632b142d…, which has NO
+# fixable HIGH/CRITICAL finding; 9 earlier entries no longer present in that image were deleted.
+# CVE-2026-84782 (libssl3/openssl, used by Python's ssl module) was originally in this category;
+# it was fixed by a base digest bump on 2026-12-24 and is no longer ignored.
+# Fixable findings are NOT listed in this section: they are fixed by bumping the base digest.
+# Revisit-by 2027-01-15 for all entries, or on the next base-digest bump:
+# delete any line whose CVE now has a fix.
+
+# CVE-2023-45853 (CRITICAL, will_not_fix): no fixed version available; packages: zlib1g. Re-verified 2026-12-24; revisit-by 2027-01-15.
+CVE-2023-45853
+
+# CVE-2025-69720 (HIGH, affected): no fixed version available; packages: libncursesw6, libtinfo6, ncurses-base, ncurses-bin. Re-verified 2026-12-24; revisit-by 2027-01-15.
+CVE-2025-69720
+
+# CVE-2025-7458 (CRITICAL, affected): no fixed version available; packages: libsqlite3-0. Re-verified 2026-12-24; revisit-by 2027-01-15.
+CVE-2025-7458
+
+# CVE-2026-11822 (HIGH, fix_deferred): no fixed version available; packages: libsqlite3-0. Re-verified 2026-12-24; revisit-by 2027-01-15.
+CVE-2026-11822
+
+# CVE-2026-11824 (HIGH, fix_deferred): no fixed version available; packages: libsqlite3-0. Re-verified 2026-12-24; revisit-by 2027-01-15.
+CVE-2026-11824
+
+# CVE-2026-16742 (HIGH, fix_deferred): no fixed version available; packages: libsystemd0, libudev1. Re-verified 2026-12-24; revisit-by 2027-01-15.
+CVE-2026-16742
+
+# CVE-2026-41992 (HIGH, fix_deferred): no fixed version available; packages: gzip. Re-verified 2026-12-24; revisit-by 2027-01-15.
+CVE-2026-41992
+
+# CVE-2026-54369 (HIGH, fix_deferred): no fixed version available; packages: libacl1. Re-verified 2026-12-24; revisit-by 2027-01-15.
+CVE-2026-54369
+
+# CVE-2026-9538 (HIGH, fix_deferred): no fixed version available; packages: perl-base. Re-verified 2026-12-24; revisit-by 2027-01-15.
+CVE-2026-9538
+
+# Triaged 2026-11-08 against orbit-api:local rebuilt on python:3.12.15-slim-bookworm@sha256:6a0e06f5… (debian 12.15).
+
+# CVE-2026-119373 (HIGH, affected): no fixed version available; packages: libsqlite3-0. Triaged 2026-11-08; re-verified 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-11-08.
+CVE-2026-119373
+
+# CVE-2026-119379 (HIGH, affected): no fixed version available; packages: libsqlite3-0. Triaged 2026-11-08; re-verified 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-11-08.
+CVE-2026-119379
+
+# Triaged 2026-12-24 against orbit-api rebuilt on python:3.12.16-slim-bookworm@sha256:632b142d… (debian 12).
+
+# CVE-2026-71199 (HIGH, affected): no fixed version available; packages: libgssapi-krb5-2, libk5crypto3, libkrb5-3, libkrb5support0. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-71199
+
+# CVE-2026-71200 (HIGH, affected): no fixed version available; packages: libgssapi-krb5-2, libk5crypto3, libkrb5-3, libkrb5support0. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-71200
+
+# CVE-2026-91094 (HIGH, fix_deferred): no fixed version available; packages: dpkg. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-91094
+
+# CVE-2026-107364 (HIGH, affected): no fixed version available; packages: libgssapi-krb5-2, libk5crypto3, libkrb5-3, libkrb5support0. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-107364
+
+# CVE-2026-112315 (HIGH, affected): no fixed version available; packages: libgssapi-krb5-2, libk5crypto3, libkrb5-3, libkrb5support0. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-112315
+
+# CVE-2026-112316 (HIGH, affected): no fixed version available; packages: libgssapi-krb5-2, libk5crypto3, libkrb5-3, libkrb5support0. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-112316
+
+# CVE-2026-112317 (HIGH, affected): no fixed version available; packages: libgssapi-krb5-2, libk5crypto3, libkrb5-3, libkrb5support0. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-112317
+
+# CVE-2026-112318 (HIGH, affected): no fixed version available; packages: libgssapi-krb5-2, libk5crypto3, libkrb5-3, libkrb5support0. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-112318
+
+# CVE-2026-112319 (HIGH, affected): no fixed version available; packages: libgssapi-krb5-2, libk5crypto3, libkrb5-3, libkrb5support0. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-112319
+
+# CVE-2026-112320 (HIGH, affected): no fixed version available; packages: libgssapi-krb5-2, libk5crypto3, libkrb5-3, libkrb5support0. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-112320
+
+# CVE-2026-112321 (HIGH, affected): no fixed version available; packages: libgssapi-krb5-2, libk5crypto3, libkrb5-3, libkrb5support0. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-112321
+
+# CVE-2026-112322 (HIGH, affected): no fixed version available; packages: libgssapi-krb5-2, libk5crypto3, libkrb5-3, libkrb5support0. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-112322
+
+# CVE-2026-112323 (HIGH, affected): no fixed version available; packages: libgssapi-krb5-2, libk5crypto3, libkrb5-3, libkrb5support0. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-112323
+
+# CVE-2026-118380 (HIGH, affected): no fixed version available; packages: libgssapi-krb5-2, libk5crypto3, libkrb5-3, libkrb5support0. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-118380
+
+# CVE-2026-119079 (HIGH, affected): no fixed version available; packages: libgssapi-krb5-2, libk5crypto3, libkrb5-3, libkrb5support0. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-119079
+
+# CVE-2026-119586 (HIGH, affected): no fixed version available; packages: libsqlite3-0. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-119586
+
+# CVE-2026-137717 (HIGH, affected): no fixed version available; packages: libgssapi-krb5-2, libk5crypto3, libkrb5-3, libkrb5support0. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-137717
+
+# CVE-2026-144713 (HIGH, affected): no fixed version available; packages: libgssapi-krb5-2, libk5crypto3, libkrb5-3, libkrb5support0. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-144713
+
+# CVE-2026-144715 (HIGH, affected): no fixed version available; packages: libgssapi-krb5-2, libk5crypto3, libkrb5-3, libkrb5support0. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-144715
+
+# CVE-2026-146838 (HIGH, affected): no fixed version available; packages: libc-bin, libc6. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-146838
+
+# CVE-2026-154739 (HIGH, affected): no fixed version available; packages: libsqlite3-0. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-154739
+
+# CVE-2026-154740 (HIGH, affected): no fixed version available; packages: libsqlite3-0. Triaged 2026-12-24; revisit-by 2027-01-15. Owner-accepted 2026-12-24.
+CVE-2026-154740
+
+# Triaged 2027-01-01 against the same image (surfaced by a CI re-run with a fresher Trivy DB).
+
+# CVE-2026-159452 (HIGH, affected): no fixed version available (also unfixed in debian 13); packages: libsqlite3-0. SQLite FTS5 heap overflow; not reachable: the app never loads SQLite (Postgres-only DSN, no sqlite3 import in src/). Triaged 2027-01-01; revisit-by 2027-01-15. Owner-accepted 2027-01-01.
+CVE-2026-159452
+
+# --- FIX EXISTS — blocked by 14-day cooldown ----------------------------------------------------
+# None currently. A1's follow-up round (2026-12-24) cleared the six accepted 2026-11-08 (pyasn1
+# 0.6.5 x4; openssl CVE-2026-84782 and apt CVE-2026-109518 via the base digest bump). Owner chose
+# to take the 2026-12-19 digest 632b142d inside its 14-day cooldown (see the Dockerfile header).

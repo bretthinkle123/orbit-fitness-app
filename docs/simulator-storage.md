@@ -134,3 +134,5 @@ last thing in the file by construction — the script appends rows to the end._
 | Date | Label | Free | Reclaimable | Status | Host |
 |---|---|---|---|---|---|
 | 2026-08-12 | baseline after iOS 26.5 runtime download | 3.6 GB | 1.0 GB | FAIL | operator MacBook Air |
+| 2026-12-24 | before full iOS suite (A1 pre-merge) | 29.6 GB | 6.7 GB | OK | Bretts-MacBook-Air-3 |
+| 2026-12-24 | after full iOS suite (A1 pre-merge) | 24.0 GB | 8.7 GB | OK | Bretts-MacBook-Air-3 |
