@@ -1,10 +1,9 @@
 # C3 — Program builder + workout logging
 
 _Phase C (features, local + Simulator), run 3 of 8. The biggest run on the roadmap. It is
-the hard prerequisite for [C5](C5-tier-percentile.md) (strength tiers) and a strong
-accuracy boost for [C4](C4-muscle-derivation.md) (muscle levels): it introduces
-performed-set logging (weight × reps). C4 keeps a set-count fallback for toggle-only
-sets, where no weight was entered. Consumed by
+the hard prerequisite for [C5](C5-tier-percentile.md) (strength tiers) and
+[C4](C4-muscle-derivation.md) (muscle levels): it introduces performed-set logging (weight × reps).
+Sets ticked off without a weight still count as done but cannot earn a strength rating. Consumed by
 requirements-elicitation + planning at run start._
 
 **Terminology:** "workout logging" here means users **saving the workouts they performed**
@@ -35,7 +34,9 @@ importantly, they log what they actually lifted.
 
 ## Performed-set logging
 `set_events` gains `performed_weight_kg`/`performed_reps`, nullable so toggle-only stays
-valid; canonical metric per convention. This is the data C4 and C5 need. Adding it here,
+valid; canonical metric per convention. This is the data C4 and C5 need.
+Each exercise also records how its weight is entered (total, per hand, or body weight plus added
+weight) and an optional link to a standard lift; without these, C5 cannot compare lifts fairly. Adding it here,
 where the logging UX is already open, avoids a third schema pass.
 
 ## Scope

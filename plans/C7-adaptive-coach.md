@@ -47,7 +47,7 @@ weekly ("Coach adjusts Mon").
 ## Architecture decision (the real one): where the weekly job runs
 This is the first *scheduled* (weekly, stateful) computation in the system.
 - **Lazy compute, decided for the local phase** (following the lazy-compute precedent
-  [C4](C4-muscle-derivation.md) set): on `GET /fuel`, check whether an adjustment is
+  [C5](C5-tier-percentile.md) set): on `GET /fuel`, check whether an adjustment is
   due. No new infrastructure; work is bounded per user.
 - The infrastructure-native alternative (EventBridge Scheduler → deployed compute) only
   exists once E1 is live. Revisit it then if scale warrants.

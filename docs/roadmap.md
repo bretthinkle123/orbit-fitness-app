@@ -154,10 +154,12 @@ Until the owner explicitly decides to go live:
 - **C3.5 — Progress page.** A fifth tab showing one week at a time: daily calories against target,
   average macros, weight trend and workouts completed.
   → [plans/C3.5-progress-page.md](../plans/C3.5-progress-page.md)
-- **C4 — Muscle progression.** Body levels derived from lift history.
+- **C5 — Strength tier & percentile** (runs before C4). Makes "Intermediate II / Top 22%" real, using
+  strength standards for the user's gender and body weight; needs C3's performed-set data.
+  → [plans/C5-tier-percentile.md](../plans/C5-tier-percentile.md)
+- **C4 — Muscle levels.** Body levels from C5's strength standards, not training volume. Muscles
+  without enough data say so.
   → [plans/C4-muscle-derivation.md](../plans/C4-muscle-derivation.md)
-- **C5 — Strength tier & percentile.** Makes "Intermediate II / Top 22%" real; needs
-  C3's performed-set data. → [plans/C5-tier-percentile.md](../plans/C5-tier-percentile.md)
 - **C6 — HealthKit activity.** Real "Burned +N", using Simulator sample data; before the
   coach. → [plans/C6-healthkit-activity.md](../plans/C6-healthkit-activity.md)
 - **C7 — Adaptive diet coach (TDEE engine).** Lazy weekly compute, verified against
