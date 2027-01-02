@@ -14,19 +14,47 @@ replacing the seeded placeholder levels, with level-up moments.
   strength, and would hold everyone to the same numbers.
 - Standards depend on gender and body weight.
 - This run follows C5, which supplies the standards.
+- **A muscle with no standard of its own is colored from the compound lifts it takes part in.**
+  Reverse or hammer curls are the preferred lifts for forearms if standards for them can be used.
 
 ## How a level is calculated (planning formalizes)
 1. For each lift with a standard, take C5's estimated one-rep max (e1RM).
 2. Compare it with the standard for the user's gender and body weight → level 1–6 (Beginner, Novice,
    Intermediate, Advanced, Elite, World Class). This is the same six-step ladder C5 uses.
-3. A muscle takes the level of its best-rated **primary** lift. Helper muscles do not count in the
-   first version: a big bench press is not proof of strong triceps.
+3. Each muscle takes the first of these that applies:
+   1. **Measured:** the level of a lift that trains it directly and has a standard.
+   2. **Estimated:** the level of a compound lift it takes part in, labelled "Estimated from
+      deadlift", for example.
+   3. **Not enough data.**
 
-- **No guessing.** A muscle with no rated lift shows **"Not enough data"** in a neutral color. That
+**Starting map, using C5's three open standards** (planning reviews it):
+
+| Muscle | Measured from | Estimated from | Better lift, if a usable standard is found |
+|---|---|---|---|
+| Chest | Bench | | |
+| Quads | Squat | | |
+| Glutes | Squat, deadlift | | |
+| Lower back | Deadlift | | |
+| Hamstrings | | Deadlift | Romanian deadlift, leg curl |
+| Triceps | | Bench | Triceps pushdown |
+| Shoulders | | Bench | Overhead press |
+| Traps | | Deadlift | Shrug |
+| Lats | | Deadlift | Row, pull-up, pulldown |
+| Forearms | | Deadlift (grip) | Reverse curl, hammer curl |
+| Core | | Squat, deadlift | |
+| Calves | | Squat (weak link) | Calf raise |
+| Biceps | | None of the three | Curl, row, pull-up |
+
+- **Forearms:** reverse and hammer curls replace the deadlift estimate as soon as C5 has a standard it
+  may use. Until then they are logged and their e1RM is shown, but they do not set the color. A
+  deadlift with straps says little about grip, so the app notes this.
+- **Biceps** work in rows and pull-ups, not in the three lifts with open standards, so they stay "Not
+  enough data" until a usable standard is found. Never make up a ratio to fill the gap.
+- **Estimates look different:** the same level color with a dashed outline or similar mark, plus the
+  word "Estimated" in the row and VoiceOver. They do not trigger level-up moments.
+- **No guessing.** A muscle with neither kind of rating shows **"Not enough data"** in a neutral color. That
   includes sets logged without a weight, and custom exercises not linked to a standard lift.
-- **Coverage is the main limit.** Standards are common for bench, squat, deadlift and overhead
-  press, and scarcer for forearms, traps, calves and core. List which of the 13 groups C5's data can
-  rate before building. Unrated groups say why and suggest a lift where one exists.
+- Unrated groups say why and suggest a lift that would rate them, where one exists.
 - Every level explains itself: tapping a muscle shows the lift, the estimated max, and the weight
   needed for the next level.
 
@@ -61,6 +89,8 @@ replacing the seeded placeholder levels, with level-up moments.
   levels the dataset predicts.
 - Many light sets do not raise a level; one heavier qualifying set does.
 - New user, no weigh-in, or no weighted sets → "Not enough data", no crash, no invented level.
+- A rated deadlift and no other data gives forearms an "Estimated from deadlift" level; biceps stay
+  unrated. A measured level always replaces an estimate.
 - A new best lift crossing a threshold triggers one level-up; a body-weight change does not.
 - The M/W figure switch changes the drawing only, never a level.
 - The trained-today glow is unchanged and works on unrated muscles.
