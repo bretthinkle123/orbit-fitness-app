@@ -73,6 +73,8 @@ where the logging UX is already open, avoids a third schema pass.
   stack).
 - Edit-after-log preserves history (the version test — the load-bearing one).
 - A user can find leg press in the library, add it to a program and log 3 sets with weight and reps.
+- The library contains every lift C4 names, each with its equipment type and weight entry; two 50 lb
+  dumbbells logged per hand are not mistaken for a 50 lb total.
 - Seeded program and library are read-only; caps enforced; cross-owner requests 404.
 - Per-set performed data persists and feeds the day's score/body derivations.
 

@@ -61,7 +61,8 @@ The run also closes two greenfield gaps: nothing below account erasure can be ed
     time it was logged at, so a 7 PM dinner stays at 7 PM.
 - **Add a food by hand.** A + on every hour adds to that hour; the main "Add food" button uses the
   current hour. Both are always available. Form: name, calories, protein, carbs, fat, time. Changing
-  an entry's time moves it to that hour.
+  an entry's time moves it to that hour. `MealCard` held the three seeded quick-adds, so show them at
+  the top of this form until C1b's recents replace them.
 - **Planning ahead.** The API rejects future times today. Allow food entries at any time through the
   end of the current local day, counted in the totals straight away; an uneaten food is removed from
   the log. Validate against the user's local day, not the server's. Food entries only: weight and
@@ -87,8 +88,8 @@ The run also closes two greenfield gaps: nothing below account erasure can be ed
   its own PR.
 
 ## C1b — Foods, saved meals, amounts and recents
-- **Food list:** create, edit and delete your own foods. A food typed into C1a's form can be saved
-  to the list.
+- **Food list:** create, edit and delete your own foods. A food typed into C1a's form joins the
+  list (automatically or by choice; see "Recents must survive" below).
 - **Saved meals:** build one from foods, or save entries just logged as a meal. Create, edit,
   delete.
 - **Amounts:** grams, ounces, milliliters, fluid ounces or servings. Calories and macros recalculate

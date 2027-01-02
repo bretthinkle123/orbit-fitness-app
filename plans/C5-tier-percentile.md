@@ -62,6 +62,8 @@ user's actual lifts instead of stored display defaults.
 - **Confirm at run start.** These facts came from search results on 2027-01-02; the original pages
   were blocked by the WebFetch allowlist. Read the OpenPowerlifting licence and column definitions,
   the LeSuer and Brzycki papers, the Zenodo licence and every study above before relying on them.
+  **Owner step first:** allow these sites for WebFetch, or supply the pages: openpowerlifting.org,
+  openpowerlifting.gitlab.io, zenodo.org, pmc.ncbi.nlm.nih.gov, pubmed.ncbi.nlm.nih.gov and unm.edu.
 - **"How is this calculated?"** screen: the formula, the data source and date, who the user is being
   compared with, and the limits above.
 - **Choosing the standards.** `profiles.gender` defaults to "m" for everyone, and Body's M/W switch
@@ -101,6 +103,7 @@ user's actual lifts instead of stored display defaults.
 - Bodyweight-staleness rule enforced.
 - e1RM cases: 1 rep returns the weight lifted; 185 × 8 → about 230; 11+ reps give no estimate.
 - Every provisional standard names its source; none feeds the headline tier or percentile.
+- Calculation cases live in JSON under `tests/fixtures/` (standing rule 6).
 - The standards table can be rebuilt from the committed script and named snapshot.
 - Formula and dataset provenance/licence recorded in docs and shown in the app.
 - UI strings unchanged in shape.

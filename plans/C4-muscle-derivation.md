@@ -69,7 +69,8 @@ dumbbells; leave out machines that differ between gyms; planning reviews the lis
 
 ## Open questions for run start
 - **Old lifts.** Lean: after about 12 weeks without a qualifying lift, keep the level but mark it out
-  of date, rather than lowering it on a guess.
+  of date, rather than lowering it on a guess. This needs the last rated level,
+  its lift and its date stored, because that lift falls outside the calculation window.
 - **Body-weight changes** can move a level with no change in lifting. Lean: allow it and say why.
   Never celebrate one as a level-up.
 
@@ -91,7 +92,7 @@ dumbbells; leave out machines that differ between gyms; planning reviews the lis
 - Both tables: `erase.py` cascade + owner_uid registry (standing rule 1); classification rows and
   B1/B2 controls (standing rule 2).
 - **Ripples, all in this run:** `POST /me/bootstrap` seeding (AC4's "13 muscle base levels"), the
-  `GET /profile` and `GET /body` shapes, and the `erase.py` table list.
+  `GET /profile` and `GET /body` shapes, the `erase.py` table list, and CLAUDE.md's seed-data line.
 
 ## Acceptance sketch
 - The same lifts at different body weights, and under the men's and women's standards, give the
@@ -103,6 +104,7 @@ dumbbells; leave out machines that differ between gyms; planning reviews the lis
   someone who never back squats. Adding a back squat then replaces that estimate.
 - A pushdown with a provisional standard rates triceps; a heavy leg press or other machine set never
   changes a level.
+- With both a dumbbell and a cable rating for a muscle, the dumbbell one is used.
 - A lift with no standard never sets a color, but its progress is still shown.
 - A new best lift crossing a threshold triggers one level-up; a body-weight change does not.
 - The M/W figure switch changes the drawing only, never a level.

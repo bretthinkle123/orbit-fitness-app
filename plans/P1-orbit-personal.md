@@ -39,13 +39,14 @@ ios/Orbit/
 ## Scope
 - On-device persistence (lean: SwiftData) for everything Phase C stores.
 - Swift versions of the backend logic the screens rely on: daily totals, unit
-  conversion, meal totals, score, weight trend, and
-  the C4, C5, C7 and C8 calculations, including C7's safety floor and under-eating guard. Check
+  conversion, meal totals, score, weight trend, C3.5's
+  weekly totals and averages, and the C4, C5, C7 and C8 calculations, including C7's safety floor and under-eating guard. Check
   them against the shared JSON cases in `tests/fixtures/` (standing rule 6) so the two agree.
 - Seed data bundled with the app: starter foods, Push Day, C3's exercise library and C5's strength
   standards. No seeded muscle levels; C4 removes them.
 - Data stays on the device, so the B1 audit trail, B2 field encryption and consent flow, rate limits
   and D1 export are not ported. Use iOS file protection for the store instead.
+- The app icon and bundled fonts, if no Phase C run has added them yet (roadmap small item).
 - Export and restore of a backup file. The phone holds the only live copy, and deleting the app
   erases it.
 - "Erase all data" in Settings, replacing account deletion.
@@ -69,8 +70,8 @@ ios/Orbit/
 
 ## Acceptance sketch
 - On the owner's iPhone in airplane mode: log 10 typed-in foods, edit one, delete one,
-  log a saved meal with one weight changed, scan a remembered barcode, log a workout, log weight, change
-  theme, relaunch, and everything is still there.
+  log a saved meal with one weight changed, scan a remembered barcode, log a workout, log weight, open
+  Progress and the rated Body map, change theme, relaunch, and everything is still there.
 - Online: an unknown barcode is looked up through USDA with the owner's key.
 - Reinstalling over the top keeps the data; export, delete the app, reinstall and restore recovers it.
 - Orbit Personal contains no Firebase SDK, Orbit backend URL or login screen. Orbit contains no
@@ -79,4 +80,4 @@ ios/Orbit/
 - Both apps are installed on one device at once without sharing data.
 
 ## Size
-Medium-large. The Swift versions of the C4, C5, C7 and C8 logic are the bulk of it.
+Medium-large. The Swift versions of the C3.5, C4, C5, C7 and C8 logic are the bulk of it.
