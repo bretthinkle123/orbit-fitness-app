@@ -29,6 +29,9 @@ The run also closes two greenfield gaps: nothing below account erasure can be ed
 - Amounts in grams and ounces (the owner uses a food scale), fluid ounces for liquids, or servings.
 - Recent foods and adjustable servings are included.
 - A logged meal shows as one line that expands to its foods when tapped.
+- Removing something from a day's log and deleting it from the food list are separate actions, and
+  neither one causes the other.
+- Deleting a food that saved meals use names those meals and asks for confirmation first.
 
 ## C1a — Entries
 - **Add a food by hand (build first).** An "Add food" button on every meal group that stays visible
@@ -69,6 +72,11 @@ The run also closes two greenfield gaps: nothing below account erasure can be ed
   deleted. Expansion works with VoiceOver, and the By-hour view follows the same rule.
 - **Recents:** recently logged foods and saved meals, prefilled with the last amount used. They take
   over from the three seeded quick-adds once the user has history.
+- **Two different removals, worded differently:**
+  - **"Remove from log"** (on a day's entry, a logged meal, or one food inside a logged meal) affects
+    that day only. The food and saved meal stay available, including in recents.
+  - **"Delete food" / "Delete saved meal"** exists only in the food list and saved-meal screens, and
+    asks for confirmation. Days already logged keep their entries.
 - **History never changes.** Entries copy the name, amount and nutrition when logged, so editing or
   deleting a food or saved meal leaves past days alone.
 
@@ -78,11 +86,15 @@ The run also closes two greenfield gaps: nothing below account erasure can be ed
 - `saved_meals` and `saved_meal_items` (food, amount, unit).
 - `food_entries` gains amount and unit, and an optional link to a **logged-meal** row holding the
   meal's name, day, meal group and time. Existing rows stay valid.
-- **Editing a food** updates the saved meals that use it. **Deleting a food** in use: decide in-run.
-  Lean: name the affected meals and confirm, then remove it from them.
+- **Editing a food** updates the saved meals that use it. **Deleting a food** in use names
+  the affected meals, asks for confirmation, then removes it from them.
 - **Bounded:** caps on foods per user, saved meals per user and foods per meal, with a hard LIMIT on
-  each list; recents read a limited window. Each food in a logged meal counts toward the 200/day
+  each list, recents included. Each food in a logged meal counts toward the 200/day
   cap.
+- **Recents must survive a log removal.** Entries are hard-deleted, so keep the last-used time and
+  amount on the food and saved meal instead of deriving recents from `food_entries`. An entry typed
+  in without saving it to the food list needs the same protection; decide how in-run (lean: every
+  typed-in food is added to the food list automatically).
 - **Idempotency storage:** `UNIQUE(owner_uid, idempotency_key)` on the written tables (nullable
   column), or a shared keys table. Decide in-run.
 
@@ -118,6 +130,9 @@ Unit conversion, scaling by amount, meal totals, blank-macro handling and roundi
 - Build a cheeseburger from a bun, cheese and a patty; log it with a heavier patty: the day shows one
   line with the right total, it expands to three foods, and the saved meal is unchanged.
 - Editing the saved patty afterwards changes the saved meal but not the logged day.
+- Log a burger meal with fries, then remove the fries from the log: the day's total drops, and the
+  fries are still in the food list, the saved meal and recents the next day.
+- Delete fries from the food list: days that already include them do not change.
 - The same food logged in grams, ounces and servings gives matching nutrition within rounding; fluid
   ounces work for a liquid; weight → volume is refused when the food lists only one.
 - A recent food is logged again in about three taps.
